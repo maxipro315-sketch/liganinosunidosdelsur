@@ -56,9 +56,9 @@ const resultadosHistoricos = {
             { local: "Confraternidad", gl: 1, visitante: "Real Imperio FC", gv: 5, dia: "11/10/2026", cancha: "El Bosque", localidad: "Monte De Los Gauchos, Provincia de Córdoba", goleadoresLocal: ["Eliseo Giménez"], goleadoresVisitante: ["Carlos Azcurra", "Agustín Varela", "David Savorgonano", "Alejo Villalobo", "Gabriel Arce"] }
         ]},
         { id: "f8", nombre: "FECHA 8", partidos: [
-            { local: "Real Imperio FC", gl: "-", visitante: "Juventud Unida", gv: "-", dia: "18/10/2026", cancha: "Pucara IV", localidad: "Río Cuarto, Provincia de Córdoba" },
-            { local: "Potrero FC", gl: "-", visitante: "Carlos A. Mayol", gv: "-", dia: "18/10/2026", cancha: "A confirmar", localidad: "Río Cuarto, Provincia de Córdoba" },
-            { local: "Muni San Basilio", gl: "-", visitante: "Confraternidad", gv: "-", dia: "18/10/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba" }
+            { local: "Real Imperio FC", gl: 2, visitante: "Juventud Unida", gv: 0, dia: "18/10/2026", cancha: "Pucara IV", localidad: "Río Cuarto, Provincia de Córdoba", goleadoresLocal: [], goleadoresVisitante: [] },
+            { local: "Potrero FC", gl: 0, visitante: "Carlos A. Mayol", gv: 2, dia: "18/10/2026", cancha: "A confirmar", localidad: "Río Cuarto, Provincia de Córdoba", goleadoresLocal: [], goleadoresVisitante: [] },
+            { local: "Muni San Basilio", gl: 1, visitante: "Confraternidad", gv: 0, dia: "18/10/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba", goleadoresLocal: ["Ponce"], goleadoresVisitante: [] }
         ]},
         { id: "f9", nombre: "FECHA 9", partidos: [
             { local: "Confraternidad", gl: "-", visitante: "Potrero FC", gv: "-", dia: "01/11/2026", cancha: "El Bosque", localidad: "Monte De Los Gauchos, Provincia de Córdoba" },
@@ -108,9 +108,9 @@ const resultadosHistoricos = {
             { local: "Confraternidad", gl: 2, visitante: "Real Imperio FC", gv: 1, dia: "11/10/2026", cancha: "El Bosque", localidad: "Monte De Los Gauchos, Provincia de Córdoba", goleadoresLocal: ["Pedernera Thiago (2)"], goleadoresVisitante: ["Quintero Maximo"] }
         ]},
         { id: "f8", nombre: "FECHA 8", partidos: [
-            { local: "Real Imperio FC", gl: "-", visitante: "Juventud Unida", gv: "-", dia: "18/10/2026", cancha: "Pucara IV", localidad: "Río Cuarto, Provincia de Córdoba" },
-            { local: "Potrero FC", gl: "-", visitante: "Carlos A. Mayol", gv: "-", dia: "18/10/2026", cancha: "A confirmar", localidad: "Río Cuarto, Provincia de Córdoba" },
-            { local: "Muni San Basilio", gl: "-", visitante: "Confraternidad", gv: "-", dia: "18/10/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba" }
+            { local: "Real Imperio FC", gl: 2, visitante: "Juventud Unida", gv: 0, dia: "18/10/2026", cancha: "Pucara IV", localidad: "Río Cuarto, Provincia de Córdoba", goleadoresLocal: [], goleadoresVisitante: [] },
+            { local: "Potrero FC", gl: 0, visitante: "Carlos A. Mayol", gv: 2, dia: "18/10/2026", cancha: "A confirmar", localidad: "Río Cuarto, Provincia de Córdoba", goleadoresLocal: [], goleadoresVisitante: [] },
+            { local: "Muni San Basilio", gl: 3, visitante: "Confraternidad", gv: 0, dia: "18/10/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba", goleadoresLocal: ["Pissini", "Arias", "Cataldo"], goleadoresVisitante: [] }
         ]},
         { id: "f9", nombre: "FECHA 9", partidos: [
             { local: "Confraternidad", gl: "-", visitante: "Potrero FC", gv: "-", dia: "01/11/2026", cancha: "El Bosque", localidad: "Monte De Los Gauchos, Provincia de Córdoba" },
@@ -173,7 +173,8 @@ const goleadoresDataPrimera = [
     { nombre: "Agustín Varela", equipo: "Real Imperio FC", goles: 1, escudo: getFoto("Real Imperio FC") },
     { nombre: "David Savorgonano", equipo: "Real Imperio FC", goles: 1, escudo: getFoto("Real Imperio FC") },
     { nombre: "Alejo Villalobo", equipo: "Real Imperio FC", goles: 1, escudo: getFoto("Real Imperio FC") },
-    { nombre: "Gabriel Arce", equipo: "Real Imperio FC", goles: 1, escudo: getFoto("Real Imperio FC") }
+    { nombre: "Gabriel Arce", equipo: "Real Imperio FC", goles: 1, escudo: getFoto("Real Imperio FC") },
+    { nombre: "Ponce", equipo: "Muni San Basilio", goles: 1, escudo: getFoto("Muni San Basilio") }
 ];
 
 const vallaInvictaPrimera = [
@@ -192,7 +193,7 @@ const vallaInvictaReserva = [
 const goleadoresDataReserva = [
     { nombre: "Joaquín Trigo", equipo: "Carlos A. Mayol", goles: 8, escudo: getFoto("Carlos A. Mayol") },
     { nombre: "Fran Torres", equipo: "Real Imperio FC", goles: 5, escudo: getFoto("Real Imperio FC") },
-    { nombre: "Mayco Arias", equipo: "Muni San Basilio", goles: 7, escudo: getFoto("Muni San Basilio") },
+    { nombre: "Mayco Arias", equipo: "Muni San Basilio", goles: 8, escudo: getFoto("Muni San Basilio") },
     { nombre: "Nicolino Ávila", equipo: "Juventud Unida", goles: 2, escudo: getFoto("Juventud Unida") },
     { nombre: "Marcos Torres", equipo: "Juventud Unida", goles: 2, escudo: getFoto("Juventud Unida") },
     { nombre: "Genaro Giles", equipo: "Confraternidad", goles: 1, escudo: getFoto("Confraternidad") },
@@ -230,8 +231,8 @@ const goleadoresDataReserva = [
     { nombre: "Benjamín Chávez", equipo: "Confraternidad", goles: 1, escudo: getFoto("Confraternidad") },
     { nombre: "Pedernera Thiago", equipo: "Confraternidad", goles: 2, escudo: getFoto("Confraternidad") },
     { nombre: "Quintero Maximo", equipo: "Real Imperio FC", goles: 1, escudo: getFoto("Real Imperio FC") },
-    { nombre: "Pissini", equipo: "Muni San Basilio", goles: 1, escudo: getFoto("Muni San Basilio") },
-    { nombre: "Cataldo", equipo: "Muni San Basilio", goles: 1, escudo: getFoto("Muni San Basilio") },
+    { nombre: "Pissini", equipo: "Muni San Basilio", goles: 2, escudo: getFoto("Muni San Basilio") },
+    { nombre: "Cataldo", equipo: "Muni San Basilio", goles: 2, escudo: getFoto("Muni San Basilio") },
     { nombre: "Fernández", equipo: "Carlos A. Mayol", goles: 1, escudo: getFoto("Carlos A. Mayol") },
     { nombre: "Gonzáles", equipo: "Carlos A. Mayol", goles: 1, escudo: getFoto("Carlos A. Mayol") }
 ];
