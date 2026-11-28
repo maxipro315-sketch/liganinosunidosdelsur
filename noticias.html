@@ -484,6 +484,8 @@
     </style>
     <link rel="stylesheet" href="public.css">
     <link rel="stylesheet" href="dashboard-pages.css">
+    <link rel="stylesheet" href="memorial.css">
+    <script src="memorial.js" defer></script>
     <script src="public.js" defer></script>
 </head>
 <body>
@@ -498,8 +500,7 @@
             <nav class="nav-list" aria-label="Navegación principal">
                 <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Resumen</span></a>
                 <a class="nav-link active" href="noticias.html"><i class="fa-regular fa-newspaper"></i><span>Noticias</span></a>
-                <a class="nav-link" href="apertura.html"><i class="fa-solid fa-trophy"></i><span>Torneo Apertura</span></a>
-                <a class="nav-link" href="clausura.html"><i class="fa-solid fa-calendar-days"></i><span>Torneo Clausura</span></a>
+                <a class="nav-link" href="campeonato.html"><i class="fa-solid fa-layer-group"></i><span>Campeonato</span></a>
             </nav>
         </div>
     </header>
@@ -508,7 +509,7 @@
         <div class="section-header">
             <h2 class="section-title">Noticias y Resoluciones</h2>
             <p class="section-subtitle">Toda la actualidad, comunicados del tribunal y resúmenes de la Liga Sur.</p>
-            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 13/09/2026</p>
+            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 28/11/2026</p>
         </div>
 
         <!-- === SECCIÓN SLIDESHOW DE SPONSORS === -->
@@ -570,7 +571,49 @@
 
         <div class="news-grid">
 
-            <div class="news-card news-card-featured" data-category="competencia" onclick="openModal('noticia-campeon')">
+            <div class="news-card news-card-featured" data-category="competencia" onclick="openModal('noticia-final-clausura')">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/x8JGY4Fp/Gemini-Generated-Image-u401hau401hau401.jpg" class="news-img" alt="Previa de la final del Torneo Clausura" width="960" height="540" fetchpriority="high">
+                </div>
+                <div class="news-body">
+                    <div class="news-meta"><span class="news-tag">Finales</span><span class="news-date">28/11/2026</span></div>
+                    <h3 class="news-title">Se viene la gran final del Clausura</h3>
+                    <p class="news-desc">Primera y Reserva ya conocen a sus finalistas. Este domingo se define el torneo en el Club Atlético Adelia María.</p>
+                    <span class="read-more">Leer la previa <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="competencia" onclick="openModal('noticia-fecha-9')">
+                <div class="img-container"><img src="news/clausura.jpg" class="news-img" alt="Fecha 9 del Torneo Clausura" width="960" height="540" loading="lazy" decoding="async"></div>
+                <div class="news-body">
+                    <div class="news-meta"><span class="news-tag">Competencia</span><span class="news-date">28/11/2026</span></div>
+                    <h3 class="news-title">La fecha 9 dejó definidas las finales</h3>
+                    <p class="news-desc">Resultados importantes en Primera y Reserva y todo listo para la definición del Clausura.</p>
+                    <span class="read-more">Leer el resumen <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="competencia" onclick="openModal('noticia-clasificados-anual')">
+                <div class="img-container"><img src="news/real-imperio-noticia.png" class="news-img" alt="Real Imperio FC, clasificado a la Final Anual" width="960" height="540" loading="lazy" decoding="async"></div>
+                <div class="news-body">
+                    <div class="news-meta"><span class="news-tag">Torneo Anual</span><span class="news-date">28/11/2026</span></div>
+                    <h3 class="news-title">La Final Anual ya tiene sus primeros clasificados</h3>
+                    <p class="news-desc">Juventud Unida y Real Imperio FC aseguraron su lugar en la definición anual de sus categorías.</p>
+                    <span class="read-more">Conocer a los clasificados <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="institucional" onclick="openModal('noticia-apertura-2027')">
+                <div class="img-container"><img src="FotoBanner.png" class="news-img" alt="Convocatoria a equipos para el Apertura 2027" width="960" height="540" loading="lazy" decoding="async"></div>
+                <div class="news-body">
+                    <div class="news-meta"><span class="news-tag">Institucional</span><span class="news-date">28/11/2026</span></div>
+                    <h3 class="news-title">Convocatoria abierta para el Apertura 2027</h3>
+                    <p class="news-desc">Invitamos a los equipos interesados en sumarse a la próxima temporada a comunicarse con la Liga.</p>
+                    <span class="read-more">Ver cómo participar <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="competencia" onclick="openModal('noticia-campeon')">
                 <div class="img-container">
                     <img src="news/campeones.jpg" class="news-img" alt="Potrero FC Campeón" width="960" height="540" fetchpriority="high">
                 </div>
@@ -707,6 +750,69 @@
 
     <script>
         const newsData = {
+
+            'noticia-final-clausura': {
+                tag: 'Finales',
+                title: 'Se viene la gran final del Clausura',
+                image: 'https://i.ibb.co/x8JGY4Fp/Gemini-Generated-Image-u401hau401hau401.jpg',
+                content: `
+                    <p>El Torneo Clausura llega a su momento decisivo. Este <strong>domingo 29 de noviembre</strong>, las categorías Primera y Reserva disputarán sus finales en el <strong>Club Atlético Adelia María</strong>.</p>
+                    <div class="match-stats">
+                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.1rem;text-align:center;"><i class="fa-solid fa-shield"></i> RESERVA · 17:00 HS</p>
+                        <p style="margin:0;text-align:center;"><strong>Muni San Basilio</strong> vs <strong>Real Imperio FC</strong></p>
+                    </div>
+                    <div class="match-stats">
+                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.1rem;text-align:center;"><i class="fa-solid fa-fire"></i> PRIMERA · 19:00 HS</p>
+                        <p style="margin:0;text-align:center;"><strong>Carlos A. Mayol</strong> vs <strong>Confraternidad</strong></p>
+                    </div>
+                    <p>Será una jornada para disfrutar del fútbol regional, acompañar a los equipos y celebrar el camino recorrido durante el campeonato. Invitamos a las familias, simpatizantes y a toda la comunidad a acercarse y ser parte de esta gran definición.</p>
+                    <p><strong>Nos encontramos en el Club Atlético Adelia María.</strong> ¡Que se vivan dos grandes finales!</p>
+                `
+            },
+            'noticia-fecha-9': {
+                tag: 'Competencia',
+                title: 'La fecha 9 dejó definidas las finales del Clausura',
+                image: 'news/clausura.jpg',
+                content: `
+                    <p>La novena fecha del Torneo Clausura se completó con partidos decisivos en Primera y Reserva. Los resultados dejaron todo preparado para vivir las finales de ambas categorías.</p>
+                    <h4 style="color:var(--primary-neon);margin-top:25px;font-weight:800;font-size:1.1rem;text-transform:uppercase;"><i class="fa-solid fa-shield"></i> Reserva</h4>
+                    <p><strong>Muni San Basilio</strong> se impuso 3-0 ante <strong>Real Imperio FC</strong>. También fue victoria 3-0 para <strong>Carlos A. Mayol</strong> frente a <strong>Juventud Unida</strong>, mientras que <strong>Confraternidad</strong> venció 2-0 a <strong>Potrero FC</strong>.</p>
+                    <h4 style="color:var(--primary-neon);margin-top:25px;font-weight:800;font-size:1.1rem;text-transform:uppercase;"><i class="fa-solid fa-futbol"></i> Primera</h4>
+                    <p><strong>Muni San Basilio</strong> derrotó 3-0 a <strong>Real Imperio FC</strong>. En un encuentro con cinco goles, <strong>Carlos A. Mayol</strong> superó 3-2 a <strong>Juventud Unida</strong>, y <strong>Confraternidad</strong> completó la jornada con un triunfo 2-0 sobre <strong>Potrero FC</strong>.</p>
+                    <p>Con estos resultados, la atención se traslada ahora a la gran definición: <strong>Muni San Basilio vs Real Imperio FC</strong> en Reserva y <strong>Carlos A. Mayol vs Confraternidad</strong> en Primera.</p>
+                    <p>¡Felicitaciones a los finalistas y gracias a todos los equipos por el esfuerzo y el compromiso a lo largo de la fecha!</p>
+                `
+            },
+            'noticia-clasificados-anual': {
+                tag: 'Torneo Anual',
+                title: 'La Final Anual ya tiene sus primeros clasificados',
+                image: 'news/real-imperio-noticia.png',
+                content: `
+                    <p>La definición del Torneo Anual comienza a tomar forma y ya se conocen dos equipos que aseguraron su lugar en la final de sus respectivas categorías.</p>
+                    <div class="match-stats">
+                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.05rem;text-align:center;"><i class="fa-solid fa-shield"></i> RESERVA</p>
+                        <p style="margin:0;text-align:center;"><strong>Juventud Unida</strong> está clasificado y aguarda por su rival.</p>
+                    </div>
+                    <div class="match-stats">
+                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.05rem;text-align:center;"><i class="fa-solid fa-futbol"></i> PRIMERA</p>
+                        <p style="margin:0;text-align:center;"><strong>Real Imperio FC</strong> también aseguró su lugar y espera conocer al otro finalista.</p>
+                    </div>
+                    <p>Los cruces se completarán cuando estén confirmados los rivales. La Liga compartirá las novedades y la información de la definición a través de sus canales oficiales.</p>
+                    <p>¡Felicitaciones a Juventud Unida y Real Imperio FC por este importante paso!</p>
+                `
+            },
+            'noticia-apertura-2027': {
+                tag: 'Institucional',
+                title: 'Convocatoria abierta para el Apertura 2027',
+                image: 'FotoBanner.png',
+                content: `
+                    <p>La Liga Niños Unidos Del Sur ya comienza a preparar una nueva temporada y quiere invitar a los equipos interesados a sumarse al <strong>Torneo Apertura 2027</strong>.</p>
+                    <p>Si tu club busca un espacio para competir, compartir la pasión por el fútbol y formar parte de una comunidad deportiva regional, queremos conocerlo. Estamos disponibles para conversar y acercarles la información necesaria sobre la próxima edición.</p>
+                    <p>Para manifestar el interés de tu equipo y realizar consultas, escribinos a la cuenta oficial de la Liga en Instagram:</p>
+                    <p style="text-align:center;margin:22px 0;"><a href="https://www.instagram.com/ligadelsur_" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border-radius:8px;color:#071923;background:var(--primary-neon);font-weight:800;text-decoration:none;"><i class="fa-brands fa-instagram"></i> @ligadelsur_</a></p>
+                    <p>¡Los esperamos para construir juntos una gran temporada 2027!</p>
+                `
+            },
 
             'noticia-campeon': {
                 tag: 'Campeones',

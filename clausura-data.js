@@ -1,21 +1,21 @@
 const EQUIPOS = { POTRERO: "Potrero FC", JUVE: "Juventud Unida", CONFRA: "Confraternidad", IMPERIO: "Real Imperio FC", MUNI: "Muni San Basilio", MAYOL: "Carlos A. Mayol" };
 
 const datosPrimera = [
-    { nombre: "Potrero FC", pj: 5, pts: 10, gf: 10, gc: 3, foto: getFoto("Potrero FC") },
-    { nombre: "Confraternidad", pj: 5, pts: 10, gf: 9, gc: 5, foto: getFoto("Confraternidad") },
-    { nombre: "Juventud Unida", pj: 5, pts: 9, gf: 8, gc: 11, foto: getFoto("Juventud Unida") },
-    { nombre: "Muni San Basilio", pj: 5, pts: 6, gf: 7, gc: 9, foto: getFoto("Muni San Basilio") },
-    { nombre: "Carlos A. Mayol", pj: 5, pts: 4, gf: 4, gc: 7, foto: getFoto("Carlos A. Mayol") },
-    { nombre: "Real Imperio FC", pj: 5, pts: 3, gf: 5, gc: 8, foto: getFoto("Real Imperio FC") }
+    { nombre: "Potrero FC", pj: 6, pts: 10, gf: 10, gc: 5, foto: getFoto("Potrero FC") },
+    { nombre: "Confraternidad", pj: 6, pts: 13, gf: 11, gc: 5, foto: getFoto("Confraternidad") },
+    { nombre: "Juventud Unida", pj: 6, pts: 9, gf: 10, gc: 14, foto: getFoto("Juventud Unida") },
+    { nombre: "Muni San Basilio", pj: 6, pts: 9, gf: 10, gc: 9, foto: getFoto("Muni San Basilio") },
+    { nombre: "Carlos A. Mayol", pj: 6, pts: 7, gf: 7, gc: 9, foto: getFoto("Carlos A. Mayol") },
+    { nombre: "Real Imperio FC", pj: 6, pts: 3, gf: 5, gc: 11, foto: getFoto("Real Imperio FC") }
 ];
 
 const datosReserva = [
-    { nombre: "Real Imperio FC", pj: 5, pts: 10, gf: 9, gc: 8, foto: getFoto("Real Imperio FC") },
-    { nombre: "Carlos A. Mayol", pj: 5, pts: 9, gf: 10, gc: 8, foto: getFoto("Carlos A. Mayol") },
-    { nombre: "Juventud Unida", pj: 5, pts: 8, gf: 10, gc: 8, foto: getFoto("Juventud Unida") },
-    { nombre: "Muni San Basilio", pj: 5, pts: 8, gf: 7, gc: 5, foto: getFoto("Muni San Basilio") },
-    { nombre: "Potrero FC", pj: 5, pts: 4, gf: 8, gc: 6, foto: getFoto("Potrero FC") },
-    { nombre: "Confraternidad", pj: 5, pts: 2, gf: 4, gc: 13, foto: getFoto("Confraternidad") }
+    { nombre: "Real Imperio FC", pj: 6, pts: 10, gf: 9, gc: 11, foto: getFoto("Real Imperio FC") },
+    { nombre: "Carlos A. Mayol", pj: 6, pts: 12, gf: 13, gc: 8, foto: getFoto("Carlos A. Mayol") },
+    { nombre: "Juventud Unida", pj: 6, pts: 8, gf: 10, gc: 11, foto: getFoto("Juventud Unida") },
+    { nombre: "Muni San Basilio", pj: 6, pts: 11, gf: 10, gc: 5, foto: getFoto("Muni San Basilio") },
+    { nombre: "Potrero FC", pj: 6, pts: 4, gf: 8, gc: 8, foto: getFoto("Potrero FC") },
+    { nombre: "Confraternidad", pj: 6, pts: 5, gf: 6, gc: 13, foto: getFoto("Confraternidad") }
 ];
 
 const resultadosHistoricos = {

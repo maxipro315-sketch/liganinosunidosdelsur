@@ -136,6 +136,36 @@
         .sub-content { display: none; animation: fadeIn 0.3s ease; }
         .active-sub-content { display: block; }
 
+        /* Vista reorganizada: una sola lectura vertical por categoría */
+        .clausura-reorganized .sub-tabs { display: none; }
+        .clausura-reorganized .sub-content { display: block !important; padding-top: 8px; animation: none; }
+        .clausura-reorganized .sub-content + .sub-content { margin-top: 34px; padding-top: 34px; border-top: 1px solid var(--border-glass); }
+        .clausura-reorganized .sub-content > .clausura-section-label:first-child { margin-top: 0; }
+        .clausura-reorganized .section-block-title { margin: 0 0 16px; color: var(--text-main); font-size: 1.15rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+        .clausura-reorganized .section-hidden { display: none !important; }
+        .clausura-reorganized .container.section-hidden { display: none !important; }
+        .section-nav { display: flex; gap: 7px; max-width: 620px; margin: 0 auto 24px; padding: 5px; border: 1px solid var(--border-glass); border-radius: 12px; background: rgba(255,255,255,.035); }
+        .section-nav-btn { flex: 1; min-height: 40px; padding: 9px 13px; border: 1px solid transparent; border-radius: 8px; color: var(--text-muted); background: transparent; font-size: .76rem; font-weight: 800; cursor: pointer; text-transform: uppercase; transition: .2s ease; }
+        .section-nav-btn:hover { color: var(--text-main); background: rgba(255,255,255,.06); }
+        .section-nav-btn.active { color: #071923; border-color: var(--primary-neon); background: var(--primary-neon); box-shadow: 0 5px 14px rgba(0,255,135,.14); }
+        .clausura-reorganized .clausura-final-section.section-hidden { display: none !important; }
+        .summary-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 18px; }
+        .clausura-final-section { max-width: 1000px; margin: 28px auto 0; padding: 24px; border: 1px solid rgba(201,242,59,.28); border-radius: 18px; background: linear-gradient(145deg, rgba(46,43,22,.8), rgba(17,24,23,.9)); box-shadow: 0 18px 42px rgba(0,0,0,.18); }
+        .clausura-final-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+        .section-kicker { margin: 0 0 5px; color: var(--primary-neon); font-size: .65rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+        .clausura-final-heading h2 { margin: 0; color: var(--text-main); font-size: 2rem; font-weight: 900; text-transform: uppercase; }
+        .final-status { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid rgba(201,242,59,.3); border-radius: 999px; color: var(--primary-neon); background: rgba(201,242,59,.08); font-size: .65rem; font-weight: 900; text-transform: uppercase; }
+        .final-match-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .final-match-card { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 18px 15px; border: 1px solid var(--border-glass); border-radius: 13px; color: var(--text-main); background: rgba(0,0,0,.18); text-align: center; }
+        .final-category { grid-column: 1 / -1; color: var(--text-muted); font-size: .62rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+        .final-match-card strong { font-size: .84rem; line-height: 1.1; }
+        .final-vs { color: var(--primary-neon); font: 900 1rem var(--display); }
+        .finalist { display: grid; justify-items: center; gap: 9px; min-width: 0; }
+        .finalist img { width: 54px; height: 54px; padding: 5px; border: 1px solid var(--border-glass); border-radius: 50%; object-fit: contain; background: rgba(255,255,255,.07); }
+        .finalist strong { max-width: 160px; }
+        .final-match-details { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 7px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.09); color: var(--text-muted); font-size: .68rem; font-weight: 700; }
+        .final-match-details i { margin-right: 5px; color: var(--primary-neon); }
+
         /* === TABLAS DE POSICIONES === */
         .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -386,6 +416,14 @@
         }
 
         @media (max-width: 600px) {
+            .section-nav { gap: 3px; margin-bottom: 17px; padding: 4px; }
+            .section-nav-btn { min-height: 38px; padding: 8px 5px; font-size: .62rem; }
+            .summary-layout { display: block; }
+            .clausura-final-section { margin-top: 20px; padding: 17px 12px; border-radius: 14px; }
+            .clausura-final-heading h2 { font-size: 1.55rem; }
+            .final-status { padding: 6px 8px; font-size: .56rem; }
+            .final-match-grid { grid-template-columns: 1fr; gap: 9px; }
+            .final-match-details { gap: 8px 12px; font-size: .61rem; }
             main { padding: 0 10px; margin-top: 110px; }
             .section-title { font-size: 1.8rem; }
             
@@ -479,9 +517,12 @@
     </style>
     <link rel="stylesheet" href="public.css">
     <link rel="stylesheet" href="dashboard-pages.css">
+    <link rel="stylesheet" href="memorial.css">
+    <script src="memorial.js" defer></script>
     <script src="public.js" defer></script>
     <script src="teams-data.js"></script>
     <script src="clausura-data.js"></script>
+    <script src="clausura-updates.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
@@ -496,17 +537,17 @@
             <nav class="nav-list" aria-label="Navegación principal">
                 <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Resumen</span></a>
                 <a class="nav-link" href="noticias.html"><i class="fa-regular fa-newspaper"></i><span>Noticias</span></a>
-                <a class="nav-link" href="apertura.html"><i class="fa-solid fa-trophy"></i><span>Torneo Apertura</span></a>
-                <a class="nav-link active" href="clausura.html"><i class="fa-solid fa-calendar-days"></i><span>Torneo Clausura</span></a>
+                <a class="nav-link active" href="campeonato.html"><i class="fa-solid fa-layer-group"></i><span>Campeonato</span></a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main class="clausura-reorganized">
         <div class="section-header">
+            <a class="back-to-championship" href="campeonato.html"><i class="fa-solid fa-arrow-left"></i> Volver al campeonato</a>
             <h2 class="section-title">Torneo Clausura</h2>
             <p class="section-subtitle">Temporada 2026</p>
-            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 13/09/2026</p>
+            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 28/11/2026</p>
         </div>
         
         <!-- === SECCIÓN SLIDESHOW DE SPONSORS === -->
@@ -545,8 +586,15 @@
         </script>
 
         <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('primera')">Primera</button>
+            <button class="tab-btn active" onclick="showTab('primera')">Primera División</button>
             <button class="tab-btn" onclick="showTab('reserva')">Reserva</button>
+        </div>
+
+        <div class="section-nav" role="tablist" aria-label="Secciones del torneo">
+            <button class="section-nav-btn active" type="button" role="tab" aria-selected="true" onclick="showSection('resumen', this)"><i class="fa-solid fa-table-columns"></i> Resumen</button>
+            <button class="section-nav-btn" type="button" role="tab" aria-selected="false" onclick="showSection('partidos', this)"><i class="fa-solid fa-calendar-days"></i> Partidos</button>
+            <button class="section-nav-btn" type="button" role="tab" aria-selected="false" onclick="showSection('estadisticas', this)"><i class="fa-solid fa-chart-simple"></i> Estadísticas</button>
+            <button class="section-nav-btn" type="button" role="tab" aria-selected="false" onclick="showSection('final', this)"><i class="fa-solid fa-trophy"></i> Final</button>
         </div>
 
         <div id="primera" class="container active-container">
@@ -583,6 +631,7 @@
                 </div>
                 
                 <div id="primera-resultados" class="sub-content">
+                    <div class="clausura-section-label"><i class="fa-solid fa-calendar-days"></i><div><strong>Resultados y fixture</strong><span>Partidos de la categoría</span></div></div>
                     <div id="estado-fecha-primera" class="fixture-status"></div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                         <div id="selector-fechas-primera" class="fechas-selector" style="margin:0; padding:0;"></div>
@@ -597,6 +646,7 @@
                 </div>
                 
                 <div id="primera-goles" class="sub-content">
+                    <h3 class="section-block-title"><i class="fa-solid fa-chart-simple"></i> Estadísticas de jugadores</h3>
                     <div class="clausura-section-label"><i class="fa-solid fa-futbol"></i><div><strong>Goleadores</strong><span>Ranking de Primera</span></div></div>
                     <div style="text-align: right; margin-bottom: 15px;">
                         <button class="toggle-cols-btn" style="display:inline-flex; align-items:center; gap:6px; margin:0;" onclick="descargarImagen('cap-primera-goles', 'Goleadores_Primera')">
@@ -661,6 +711,7 @@
                     </div>
                 </div>
                 <div id="reserva-resultados" class="sub-content">
+                    <div class="clausura-section-label"><i class="fa-solid fa-calendar-days"></i><div><strong>Resultados y fixture</strong><span>Partidos de la categoría</span></div></div>
                     <div id="estado-fecha-reserva" class="fixture-status"></div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                         <div id="selector-fechas-reserva" class="fechas-selector" style="margin:0; padding:0;"></div>
@@ -674,6 +725,7 @@
                     </div>
                 </div>
                 <div id="reserva-goles" class="sub-content">
+                    <h3 class="section-block-title"><i class="fa-solid fa-chart-simple"></i> Estadísticas de jugadores</h3>
                     <div class="clausura-section-label"><i class="fa-solid fa-futbol"></i><div><strong>Goleadores</strong><span>Ranking de Reserva</span></div></div>
                     <div style="text-align: right; margin-bottom: 15px;">
                         <button class="toggle-cols-btn" style="display:inline-flex; align-items:center; gap:6px; margin:0;" onclick="descargarImagen('cap-reserva-goles', 'Goleadores_Reserva')">
@@ -706,6 +758,13 @@
             </div>
         </div>
 
+        <section class="clausura-final-section section-hidden" aria-labelledby="clausura-final-title">
+            <div class="clausura-final-heading"><div><p class="section-kicker">Definición del torneo</p><h2 id="clausura-final-title">Final</h2></div><span class="final-status"><i class="fa-solid fa-trophy"></i> Clausura 2026</span></div>
+            <div class="final-match-grid">
+                <article class="final-match-card"><span class="final-category">Reserva</span><span class="finalist"><img src="Teams/muni-san-basilio.webp" alt="Escudo de Muni San Basilio"><strong>Muni San Basilio</strong></span><span class="final-vs">VS</span><span class="finalist"><img src="Teams/real-imperio-fc.webp" alt="Escudo de Real Imperio FC"><strong>Real Imperio FC</strong></span><div class="final-match-details"><span><i class="fa-regular fa-clock"></i> 17:00 hs</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span><span><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</span></div></article>
+                <article class="final-match-card"><span class="final-category">Primera</span><span class="finalist"><img src="Teams/carlos-a-mayol.webp" alt="Escudo de Carlos A. Mayol"><strong>Carlos A. Mayol</strong></span><span class="final-vs">VS</span><span class="finalist"><img src="Teams/confraternidad.webp" alt="Escudo de Confraternidad"><strong>Confraternidad</strong></span><div class="final-match-details"><span><i class="fa-regular fa-clock"></i> 19:00 hs</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span><span><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</span></div></article>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -984,6 +1043,30 @@
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById(cat).classList.add('active-container');
             if (event && event.currentTarget) event.currentTarget.classList.add('active');
+            showSection(activeSection);
+        }
+
+        let activeSection = 'resumen';
+        function showSection(section, button) {
+            activeSection = section;
+            document.querySelectorAll('.section-nav-btn').forEach(item => {
+                const active = item === button || (!button && item.textContent.toLowerCase().includes(section));
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-selected', String(active));
+            });
+            document.querySelectorAll('.container').forEach(container => {
+                const category = container.id;
+                container.classList.toggle('section-hidden', section === 'final');
+                const visible = {
+                    resumen: [`${category}-posiciones`],
+                    partidos: [`${category}-resultados`],
+                    estadisticas: [`${category}-goles`, `${category}-valla`],
+                    final: []
+                }[section] || [];
+                container.querySelectorAll('.sub-content').forEach(content => content.classList.toggle('section-hidden', !visible.includes(content.id)));
+            });
+            const finalSection = document.querySelector('.clausura-final-section');
+            finalSection.classList.toggle('section-hidden', section !== 'final');
         }
 
         function showSubTab(categoria, seccion) {
@@ -1021,7 +1104,7 @@
             }).join('');
         }
 
-        const standingsWheel = { primera: 'ida', reserva: 'ida' };
+        const standingsWheel = { primera: 'vuelta', reserva: 'vuelta' };
         const finalistOverrides = { primera: { ida: 'Confraternidad' } };
 
         function calculateWheelStandings(categoria, wheel) {
@@ -1243,14 +1326,19 @@
 
         // INICIALIZACIÓN
         document.addEventListener('DOMContentLoaded', () => {
-            renderWheelStandings('primera', 'ida');
-            renderWheelStandings('reserva', 'ida');
+            renderWheelStandings('primera', 'vuelta');
+            renderWheelStandings('reserva', 'vuelta');
+            document.querySelectorAll('.wheel-switch').forEach(group => {
+                const buttons = group.querySelectorAll('.wheel-switch-btn');
+                buttons.forEach((button, index) => button.classList.toggle('active', index === 1));
+            });
             renderFechasSelector('primera', resultadosHistoricos.primera);
             renderFechasSelector('reserva', resultadosHistoricos.reserva);
             renderGoleadores('primera', false);
             renderGoleadores('reserva', false);
             renderVallaInvicta('primera');
             renderVallaInvicta('reserva');
+            showSection('resumen');
             
             
         });

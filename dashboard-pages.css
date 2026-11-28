@@ -68,6 +68,8 @@ main {
 .section-header::before { display: none !important; }
 .section-title { color: var(--dash-ink) !important; font: 800 clamp(3rem, 6vw, 5.8rem)/.86 "Barlow Condensed", sans-serif !important; letter-spacing: -.02em !important; }
 .section-subtitle { color: var(--dash-blue) !important; font: 800 .75rem/1 Inter, sans-serif !important; letter-spacing: .18em !important; }
+.back-to-championship { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 9px 13px; border: 1px solid var(--dash-line); border-radius: 9px; color: var(--dash-blue); background: rgba(93,150,255,.07); font-size: .7rem; font-weight: 800; text-decoration: none; text-transform: uppercase; letter-spacing: .04em; transition: .2s ease; }
+.back-to-championship:hover { border-color: var(--dash-blue); background: rgba(93,150,255,.14); transform: translateX(-2px); }
 .data-updated { margin: 13px 0 0; color: var(--dash-muted); font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
 .data-updated i { margin-right: 5px; color: var(--dash-green); }
 

@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="memorial.css">
+    <script src="memorial.js" defer></script>
 </head>
 <body>
     <div class="app-shell">
@@ -24,21 +26,21 @@
             <nav class="nav-list" aria-label="Navegación principal">
                 <a class="nav-link active" href="index.html"><i class="fa-solid fa-house"></i><span>Resumen</span></a>
                 <a class="nav-link" href="noticias.html"><i class="fa-regular fa-newspaper"></i><span>Noticias</span></a>
-                <a class="nav-link" href="apertura.html"><i class="fa-solid fa-trophy"></i><span>Torneo Apertura</span></a>
-                <a class="nav-link" href="clausura.html"><i class="fa-solid fa-calendar-days"></i><span>Torneo Clausura</span></a>
+                <a class="nav-link" href="campeonato.html"><i class="fa-solid fa-layer-group"></i><span>Campeonato</span></a>
             </nav>
             <div class="sidebar-note"><small>Temporada 2026</small><p>La competencia<br>está en marcha.</p></div>
         </aside>
 
         <main class="main">
+            <div class="season-shell">
             <header class="topbar">
                 <div><p class="eyebrow">Liga Niños Unidos Del Sur / 2026</p><h1 class="page-title">Centro de <span>competencia</span></h1></div>
-                <div class="updated"><i class="pulse"></i> Última actualización: 13/09/2026</div>
+                <div class="updated"><i class="pulse"></i> Última actualización: 28/11/2026</div>
             </header>
 
             <section class="welcome-banner" aria-labelledby="welcome-title">
                 <div class="welcome-art" aria-hidden="true"><span class="art-score">01</span><span class="art-ball"><i class="fa-solid fa-futbol"></i></span><span class="art-line art-line-one"></span><span class="art-line art-line-two"></span></div>
-                <div class="welcome-copy"><p class="welcome-kicker">Bienvenidos al sitio oficial</p><h2 id="welcome-title">La pasión de la liga, en un solo lugar</h2><p>Posiciones, goleadores, noticias y toda la competencia.</p><a class="welcome-link" href="clausura.html">Seguir el Clausura <i class="fa-solid fa-arrow-right"></i></a></div>
+                <div class="welcome-copy"><p class="welcome-kicker">Bienvenidos al sitio oficial</p><h2 id="welcome-title">La pasión de la liga, en un solo lugar</h2><p>Posiciones, goleadores, noticias y toda la competencia.</p><a class="welcome-link" href="campeonato.html">Ir al campeonato <i class="fa-solid fa-arrow-right"></i></a></div>
             </section>
 
             <div class="dashboard-grid">
@@ -50,7 +52,7 @@
                 <section class="panel fixture-panel" aria-labelledby="fixture-title">
                     <div class="panel-head"><div><h2 class="panel-title" id="fixture-title">Próxima fecha</h2><p class="panel-subtitle" id="next-fixture-label">Clausura</p></div><span class="badge"><i class="fa-solid fa-calendar-days"></i> Próxima</span></div>
                     <div class="fixture-list" id="next-fixture-list"></div>
-                    <a class="show-more" href="clausura.html"><i class="fa-solid fa-arrow-right"></i> Ver Clausura completo</a>
+                    <a class="show-more" href="campeonato.html"><i class="fa-solid fa-arrow-right"></i> Ver campeonato completo</a>
                 </section>
             </div>
 
@@ -65,14 +67,9 @@
                         <span><strong>Noticias</strong><small>Crónicas, comunicados y tribunal</small></span>
                         <i class="fa-solid fa-arrow-up-right-from-square shortcut-arrow"></i>
                     </a>
-                    <a class="shortcut-card shortcut-opening" href="apertura.html">
-                        <span class="shortcut-icon"><i class="fa-solid fa-trophy"></i></span>
-                        <span><strong>Torneo Apertura</strong><small>Archivo completo, playoffs y goleadores</small></span>
-                        <i class="fa-solid fa-arrow-up-right-from-square shortcut-arrow"></i>
-                    </a>
-                    <a class="shortcut-card shortcut-closing" href="clausura.html">
-                        <span class="shortcut-icon"><i class="fa-solid fa-calendar-days"></i></span>
-                        <span><strong>Torneo Clausura</strong><small>Fixture, tablas y ranking completo</small></span>
+                    <a class="shortcut-card shortcut-championship" href="campeonato.html">
+                        <span class="shortcut-icon"><i class="fa-solid fa-layer-group"></i></span>
+                        <span><strong>Campeonato</strong><small>Apertura, Clausura y torneo Anual</small></span>
                         <i class="fa-solid fa-arrow-up-right-from-square shortcut-arrow"></i>
                     </a>
                 </div>
@@ -93,10 +90,12 @@
             </section>
 
             <footer class="footer">Liga Niños Unidos Del Sur · Información deportiva oficial · Temporada 2026</footer>
+            </div>
         </main>
     </div>
     <script src="teams-data.js"></script>
     <script src="clausura-data.js"></script>
+    <script src="clausura-updates.js"></script>
     <script src="dashboard.js"></script>
 </body>
 </html>

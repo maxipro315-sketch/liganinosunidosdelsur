@@ -20,7 +20,8 @@ function renderStandings() {
     const competitionLabel = document.querySelector("#competition-label");
     if (competitionLabel) competitionLabel.textContent = data.label;
     document.querySelector("#table-caption").textContent = `Posiciones completas · ${data.label}`;
-    document.querySelector("#standings-body").innerHTML = data.standings.slice(0, 3).map((team, index) => {
+    const sortedStandings = [...data.standings].sort((a, b) => b[2] - a[2] || (b[3] - b[4]) - (a[3] - a[4]) || a[0].localeCompare(b[0], "es"));
+    document.querySelector("#standings-body").innerHTML = sortedStandings.slice(0, 3).map((team, index) => {
         const [name, pj, pts, gf, gc] = team;
         const df = gf - gc;
         return `<tr><td class="position ${index < 3 ? "top" : ""}">${index + 1}</td><td><div class="team"><img src="${clubLogos[name]}" alt="Escudo de ${name}"><span class="team-name">${name}</span></div></td><td>${pj}</td><td class="points">${pts}</td></tr>`;
@@ -66,6 +67,19 @@ function setCompetition(competition) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    const seasonOptions = document.querySelectorAll("[data-season]");
+    const seasonStatus = document.querySelector("[data-season-status]");
+    const seasonNotice = document.querySelector("[data-season-notice]");
+    seasonOptions.forEach(option => option.addEventListener("click", () => {
+        const upcoming = option.dataset.season === "2027";
+        seasonOptions.forEach(item => {
+            const active = item === option;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-selected", String(active));
+        });
+        if (seasonStatus) seasonStatus.textContent = upcoming ? "Próximamente" : "En curso";
+        if (seasonNotice) seasonNotice.hidden = !upcoming;
+    }));
     document.querySelectorAll("[data-competition]").forEach(button => button.addEventListener("click", () => setCompetition(button.dataset.competition)));
     const scorersToggle = document.querySelector("#scorers-toggle");
     if (scorersToggle) scorersToggle.addEventListener("click", () => { window.location.href = "clausura.html"; });
