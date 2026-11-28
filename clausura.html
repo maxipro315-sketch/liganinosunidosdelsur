@@ -1156,7 +1156,7 @@
             const finalistName = (wheel, result) => finalistOverrides[categoria]?.[wheel] || result.standings[0].nombre;
             const slot = (label, wheel, result) => {
                 const teamName = finalistName(wheel, result);
-                const status = result.complete ? 'Clasificado a la final' : result.hasPlayed ? `Líder provisorio: ${teamName}` : 'Rueda aún no disputada';
+                const status = result.complete ? 'Clasificado a la final' : result.hasPlayed ? `Líder de la segunda parte: ${teamName}` : 'Segunda parte aún no disputada';
                 const displayName = result.complete ? teamName : 'Pendiente';
                 return `<div class="finalist-slot ${result.complete ? 'is-qualified' : ''}"><span>${label}</span><strong>${displayName}</strong><small>${status}</small></div>`;
             };

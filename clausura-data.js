@@ -192,7 +192,7 @@ const vallaInvictaReserva = [
 
 const goleadoresDataReserva = [
     { nombre: "Joaquín Trigo", equipo: "Carlos A. Mayol", goles: 8, escudo: getFoto("Carlos A. Mayol") },
-    { nombre: "Fran Torres", equipo: "Real Imperio FC", goles: 5, escudo: getFoto("Real Imperio FC") },
+    { nombre: "Fran Torres", equipo: "Real Imperio FC", goles: 6, escudo: getFoto("Real Imperio FC") },
     { nombre: "Mayco Arias", equipo: "Muni San Basilio", goles: 8, escudo: getFoto("Muni San Basilio") },
     { nombre: "Nicolino Ávila", equipo: "Juventud Unida", goles: 2, escudo: getFoto("Juventud Unida") },
     { nombre: "Marcos Torres", equipo: "Juventud Unida", goles: 2, escudo: getFoto("Juventud Unida") },

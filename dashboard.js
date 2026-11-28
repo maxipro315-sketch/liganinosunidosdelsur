@@ -19,8 +19,25 @@ function renderStandings() {
     const data = competitions[activeCompetition];
     const competitionLabel = document.querySelector("#competition-label");
     if (competitionLabel) competitionLabel.textContent = data.label;
-    document.querySelector("#table-caption").textContent = `Posiciones completas · ${data.label}`;
-    const sortedStandings = [...data.standings].sort((a, b) => b[2] - a[2] || (b[3] - b[4]) - (a[3] - a[4]) || a[0].localeCompare(b[0], "es"));
+    document.querySelector("#table-caption").textContent = `Segunda parte · ${data.label}`;
+    const source = activeCompetition === "reserva" ? datosReserva : datosPrimera;
+    const secondHalfTable = new Map(source.map(team => [team.nombre, { nombre: team.nombre, pj: 0, pts: 0, gf: 0, gc: 0 }]));
+    (resultadosHistoricos?.[activeCompetition] || []).slice(5).forEach(date => date.partidos.forEach(match => {
+        const localGoals = Number(match.gl);
+        const awayGoals = Number(match.gv);
+        if (!Number.isInteger(localGoals) || !Number.isInteger(awayGoals)) return;
+        const local = secondHalfTable.get(match.local);
+        const away = secondHalfTable.get(match.visitante);
+        if (!local || !away) return;
+        local.pj += 1; away.pj += 1;
+        local.gf += localGoals; local.gc += awayGoals;
+        away.gf += awayGoals; away.gc += localGoals;
+        if (localGoals > awayGoals) local.pts += 3;
+        else if (localGoals < awayGoals) away.pts += 3;
+        else { local.pts += 1; away.pts += 1; }
+    }));
+    const standings = [...secondHalfTable.values()].map(team => [team.nombre, team.pj, team.pts, team.gf, team.gc]);
+    const sortedStandings = standings.sort((a, b) => b[2] - a[2] || (b[3] - b[4]) - (a[3] - a[4]) || a[0].localeCompare(b[0], "es"));
     document.querySelector("#standings-body").innerHTML = sortedStandings.slice(0, 3).map((team, index) => {
         const [name, pj, pts, gf, gc] = team;
         const df = gf - gc;
@@ -45,16 +62,12 @@ function renderNextFixture() {
     const fixtureList = document.querySelector("#next-fixture-list");
     const fixtureLabel = document.querySelector("#next-fixture-label");
     if (!fixtureList) return;
-    const fechas = typeof resultadosHistoricos !== "undefined" ? resultadosHistoricos.primera || [] : [];
-    const fixture = typeof getProximaFecha === "function"
-        ? getProximaFecha("primera")
-        : fechas.find(fecha => fecha.proxima) || fechas.find(fecha => fecha.partidos?.some(partido => partido.gl === "-" && partido.gv === "-"));
-    if (!fixture) {
-        fixtureList.innerHTML = `<p class="fixture-empty">No hay próxima fecha cargada.</p>`;
-        return;
-    }
-    if (fixtureLabel) fixtureLabel.textContent = `Clausura · ${fixture.nombre.replace("FECHA", "Fecha")}`;
-    fixtureList.innerHTML = fixture.partidos.map((partido, index) => `<article class="fixture"><div class="fixture-number">0${index + 1}</div><div class="fixture-main"><div class="fixture-teams"><span>${partido.local}</span><strong>VS</strong><span>${partido.visitante}</span></div><div class="fixture-meta"><span><i class="fa-regular fa-calendar"></i> ${partido.dia || "Fecha a confirmar"}</span><span><i class="fa-solid fa-location-dot"></i> ${partido.cancha || "Cancha a confirmar"}</span></div><small class="fixture-location">${partido.localidad || "Localidad a confirmar"}</small></div></article>`).join("");
+    if (fixtureLabel) fixtureLabel.textContent = "Final Clausura · Domingo 29/11";
+    const finales = [
+        { categoria: "RES", local: "Muni San Basilio", visitante: "Real Imperio FC", hora: "17:00 hs" },
+        { categoria: "1ª", local: "Carlos A. Mayol", visitante: "Confraternidad", hora: "19:00 hs" }
+    ];
+    fixtureList.innerHTML = finales.map(final => `<article class="fixture"><div class="fixture-number">${final.categoria}</div><div class="fixture-main"><div class="fixture-teams"><span>${final.local}</span><strong>VS</strong><span>${final.visitante}</span></div><div class="fixture-meta"><span><i class="fa-regular fa-clock"></i> ${final.hora}</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span></div><small class="fixture-location"><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</small></div></article>`).join("");
 }
 
 function setCompetition(competition) {
