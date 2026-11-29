@@ -8,7 +8,7 @@
         ],
         reserva: [
             { local: "Confraternidad", gl: 2, visitante: "Potrero FC", gv: 0, dia: "28/11/2026", cancha: "El Bosque", localidad: "Monte De Los Gauchos, Provincia de Córdoba", goleadoresLocal: [], goleadoresVisitante: [] },
-            { local: "Muni San Basilio", gl: 3, visitante: "Real Imperio FC", gv: 0, dia: "28/11/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba", goleadoresLocal: ["Arias Mayco", "Tiziano Joaquín", "Tiziano Joaquín"], goleadoresVisitante: [] },
+            { local: "Muni San Basilio", gl: 3, visitante: "Real Imperio FC", gv: 0, dia: "28/11/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba", goleadoresLocal: ["Arias Mayco", "Tizzian Joaquín", "Tizzian Joaquín"], goleadoresVisitante: [] },
             { local: "Carlos A. Mayol", gl: 3, visitante: "Juventud Unida", gv: 0, dia: "28/11/2026", cancha: "El Mayol", localidad: "Huanchilla, Provincia de Córdoba", goleadoresLocal: ["Joaquin Trigo", "Gonzales Marcos", "Gonzales Marcos"], goleadoresVisitante: [] }
         ]
     };
@@ -35,8 +35,10 @@
         { nombre: "Potrero FC", pj: 6, pts: 4, gf: 8, gc: 8 }, { nombre: "Confraternidad", pj: 6, pts: 5, gf: 6, gc: 13 }
     ]);
 
+    const normalizarNombre = nombre => nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const sumarGoles = (lista, nombre, equipo, goles) => {
-        const jugador = lista.find(item => item.equipo === equipo && item.nombre.toLowerCase().includes(nombre.toLowerCase()));
+        const nombreNormalizado = normalizarNombre(nombre);
+        const jugador = lista.find(item => item.equipo === equipo && normalizarNombre(item.nombre).includes(nombreNormalizado));
         if (jugador) jugador.goles += goles;
         else lista.push({ nombre, equipo, goles, escudo: getFoto(equipo) });
     };
@@ -47,7 +49,7 @@
     sumarGoles(goleadoresDataPrimera, "Gonzales Marcos", "Carlos A. Mayol", 1);
     sumarGoles(goleadoresDataPrimera, "Suárez Matías", "Juventud Unida", 1);
     sumarGoles(goleadoresDataReserva, "Mayco Arias", "Muni San Basilio", 1);
-    sumarGoles(goleadoresDataReserva, "Tiziano Joaquín", "Muni San Basilio", 2);
+    sumarGoles(goleadoresDataReserva, "Tizzian Joaquín", "Muni San Basilio", 2);
     sumarGoles(goleadoresDataReserva, "Joaquin Trigo", "Carlos A. Mayol", 1);
     sumarGoles(goleadoresDataReserva, "Gonzales Marcos", "Carlos A. Mayol", 2);
 })();
