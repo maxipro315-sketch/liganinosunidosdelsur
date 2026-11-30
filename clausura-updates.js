@@ -1,4 +1,17 @@
-// Actualización de Clausura al cierre de la fecha 9 (28/11/2026).
+// Datos finales del Torneo Clausura al 30/11/2026.
+const finalesClausura = {
+    dia: "Domingo 29/11/2026",
+    cancha: "Club Atlético Adelia María",
+    reserva: {
+        local: "Muni San Basilio", gl: 0, visitante: "Real Imperio FC", gv: 2,
+        hora: "17:00 hs", goleadoresLocal: [], goleadoresVisitante: ["Quintero Maximo", "Torres Fran"], campeon: "Real Imperio FC"
+    },
+    primera: {
+        local: "Carlos A. Mayol", gl: 3, visitante: "Confraternidad", gv: 0,
+        hora: "19:00 hs", goleadoresLocal: ["Sibona Valentin (2)", "Lima Silvio"], goleadoresVisitante: [], campeon: "Carlos A. Mayol"
+    }
+};
+
 (function () {
     const fecha9 = {
         primera: [
@@ -52,4 +65,8 @@
     sumarGoles(goleadoresDataReserva, "Tizzian Joaquín", "Muni San Basilio", 2);
     sumarGoles(goleadoresDataReserva, "Joaquin Trigo", "Carlos A. Mayol", 1);
     sumarGoles(goleadoresDataReserva, "Gonzales Marcos", "Carlos A. Mayol", 2);
+    sumarGoles(goleadoresDataReserva, "Quintero Maximo", "Real Imperio FC", 1);
+    sumarGoles(goleadoresDataReserva, "Fran Torres", "Real Imperio FC", 1);
+    sumarGoles(goleadoresDataPrimera, "Sibona Valentin", "Carlos A. Mayol", 2);
+    sumarGoles(goleadoresDataPrimera, "Silvio Lima", "Carlos A. Mayol", 1);
 })();

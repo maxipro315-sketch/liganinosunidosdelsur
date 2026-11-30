@@ -509,7 +509,7 @@
         <div class="section-header">
             <h2 class="section-title">Noticias y Resoluciones</h2>
             <p class="section-subtitle">Toda la actualidad, comunicados del tribunal y resúmenes de la Liga Sur.</p>
-            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 28/11/2026</p>
+            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 30/11/2026</p>
         </div>
 
         <!-- === SECCIÓN SLIDESHOW DE SPONSORS === -->
@@ -573,13 +573,23 @@
 
             <div class="news-card news-card-featured" data-category="competencia" onclick="openModal('noticia-final-clausura')">
                 <div class="img-container">
-                    <img src="https://i.ibb.co/x8JGY4Fp/Gemini-Generated-Image-u401hau401hau401.jpg" class="news-img" alt="Previa de la final del Torneo Clausura" width="960" height="540" fetchpriority="high">
+                    <img src="https://i.ibb.co/JwGXVg0Z/Campeones-del-clausura.png" class="news-img" alt="Campeones del Torneo Clausura 2026" width="960" height="540" fetchpriority="high">
                 </div>
                 <div class="news-body">
-                    <div class="news-meta"><span class="news-tag">Finales</span><span class="news-date">28/11/2026</span></div>
-                    <h3 class="news-title">Se viene la gran final del Clausura</h3>
-                    <p class="news-desc">Primera y Reserva ya conocen a sus finalistas. Este domingo se define el torneo en el Club Atlético Adelia María.</p>
-                    <span class="read-more">Leer la previa <i class="fa-solid fa-arrow-right"></i></span>
+                    <div class="news-meta"><span class="news-tag">Campeones</span><span class="news-date">30/11/2026</span></div>
+                    <h3 class="news-title">Real Imperio FC y Carlos A. Mayol, campeones del Clausura</h3>
+                    <p class="news-desc">Las finales se jugaron en Adelia María: Real Imperio se consagró en Reserva y Mayol levantó la copa en Primera.</p>
+                    <span class="read-more">Leer el resumen <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="competencia" onclick="window.location.href='camino-campeones.html'">
+                <div class="img-container"><img src="https://i.ibb.co/7tpcY5Hr/Mayol-y-su-gente.jpg" class="news-img" alt="Carlos A. Mayol y su gente celebran el campeonato" width="960" height="540" loading="lazy" decoding="async"></div>
+                <div class="news-body">
+                    <div class="news-meta"><span class="news-tag">Historias de campeones</span><span class="news-date">30/11/2026</span></div>
+                    <h3 class="news-title">El camino de los campeones</h3>
+                    <p class="news-desc">Mayol encontró la redención en una remontada inolvidable. Real Imperio convirtió la perseverancia en una nueva consagración.</p>
+                    <span class="read-more">Leer la historia completa <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
             </div>
 
@@ -594,12 +604,12 @@
             </div>
 
             <div class="news-card" data-category="competencia" onclick="openModal('noticia-clasificados-anual')">
-                <div class="img-container"><img src="news/real-imperio-noticia.png" class="news-img" alt="Real Imperio FC, clasificado a la Final Anual" width="960" height="540" loading="lazy" decoding="async"></div>
+                <div class="img-container"><img src="https://i.ibb.co/Mk6zNBxQ/Finales-Anuales.png" class="news-img" alt="Finales Anuales 2026" width="960" height="540" loading="lazy" decoding="async"></div>
                 <div class="news-body">
-                    <div class="news-meta"><span class="news-tag">Torneo Anual</span><span class="news-date">28/11/2026</span></div>
-                    <h3 class="news-title">La Final Anual ya tiene sus primeros clasificados</h3>
-                    <p class="news-desc">Juventud Unida y Real Imperio FC aseguraron su lugar en la definición anual de sus categorías.</p>
-                    <span class="read-more">Conocer a los clasificados <i class="fa-solid fa-arrow-right"></i></span>
+                    <div class="news-meta"><span class="news-tag">Torneo Anual</span><span class="news-date">30/11/2026</span></div>
+                    <h3 class="news-title">Confirmados los cruces de la Final Anual</h3>
+                    <p class="news-desc">Los campeones del Clausura se suman a los equipos clasificados: ya están definidos los duelos de Reserva y Primera.</p>
+                    <span class="read-more">Conocer los cruces <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
             </div>
 
@@ -752,21 +762,25 @@
         const newsData = {
 
             'noticia-final-clausura': {
-                tag: 'Finales',
-                title: 'Se viene la gran final del Clausura',
-                image: 'https://i.ibb.co/x8JGY4Fp/Gemini-Generated-Image-u401hau401hau401.jpg',
+                tag: 'Campeones',
+                title: 'Real Imperio FC y Carlos A. Mayol, campeones del Clausura',
+                image: 'https://i.ibb.co/JwGXVg0Z/Campeones-del-clausura.png',
                 content: `
-                    <p>El Torneo Clausura llega a su momento decisivo. Este <strong>domingo 29 de noviembre</strong>, las categorías Primera y Reserva disputarán sus finales en el <strong>Club Atlético Adelia María</strong>.</p>
+                    <p>El Torneo Clausura llegó a su desenlace este <strong>domingo 29 de noviembre</strong> en el <strong>Club Atlético Adelia María</strong>. La jornada consagró a dos nuevos campeones tras finales muy esperadas por los equipos y sus hinchadas.</p>
                     <div class="match-stats">
-                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.1rem;text-align:center;"><i class="fa-solid fa-shield"></i> RESERVA · 17:00 HS</p>
-                        <p style="margin:0;text-align:center;"><strong>Muni San Basilio</strong> vs <strong>Real Imperio FC</strong></p>
+                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.1rem;text-align:center;"><i class="fa-solid fa-shield"></i> RESERVA</p>
+                        <p style="margin:0;text-align:center;"><strong>Muni San Basilio 0–2 Real Imperio FC</strong></p>
+                        <p style="margin:9px 0 0;text-align:center;color:#cbd4d9;">Goles: Quintero Máximo y Torres Fran.</p>
+                        <p style="margin:9px 0 0;text-align:center;color:var(--primary-neon);font-weight:800;">Real Imperio FC, campeón.</p>
                     </div>
                     <div class="match-stats">
-                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.1rem;text-align:center;"><i class="fa-solid fa-fire"></i> PRIMERA · 19:00 HS</p>
-                        <p style="margin:0;text-align:center;"><strong>Carlos A. Mayol</strong> vs <strong>Confraternidad</strong></p>
+                        <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.1rem;text-align:center;"><i class="fa-solid fa-fire"></i> PRIMERA</p>
+                        <p style="margin:0;text-align:center;"><strong>Carlos A. Mayol 3–0 Confraternidad</strong></p>
+                        <p style="margin:9px 0 0;text-align:center;color:#cbd4d9;">Goles: Sibona Valentín (2) y Lima Silvio.</p>
+                        <p style="margin:9px 0 0;text-align:center;color:var(--primary-neon);font-weight:800;">Carlos A. Mayol, campeón.</p>
                     </div>
-                    <p>Será una jornada para disfrutar del fútbol regional, acompañar a los equipos y celebrar el camino recorrido durante el campeonato. Invitamos a las familias, simpatizantes y a toda la comunidad a acercarse y ser parte de esta gran definición.</p>
-                    <p><strong>Nos encontramos en el Club Atlético Adelia María.</strong> ¡Que se vivan dos grandes finales!</p>
+                    <p>Felicitamos a los campeones y finalistas por el esfuerzo y el compromiso a lo largo de la competencia. También agradecemos a las familias, simpatizantes y a toda la comunidad que acompañó esta jornada de fútbol regional.</p>
+                    <p>La consagración, además, lleva a los campeones a la próxima definición: <strong>Real Imperio FC disputará la Final Anual de Reserva y Carlos A. Mayol la de Primera</strong>.</p>
                 `
             },
             'noticia-fecha-9': {
@@ -785,20 +799,22 @@
             },
             'noticia-clasificados-anual': {
                 tag: 'Torneo Anual',
-                title: 'La Final Anual ya tiene sus primeros clasificados',
-                image: 'news/real-imperio-noticia.png',
+                title: 'Confirmados los cruces de la Final Anual',
+                image: 'https://i.ibb.co/Mk6zNBxQ/Finales-Anuales.png',
                 content: `
-                    <p>La definición del Torneo Anual comienza a tomar forma y ya se conocen dos equipos que aseguraron su lugar en la final de sus respectivas categorías.</p>
+                    <p>Con las finales del Clausura disputadas, quedaron definidos los cruces de la Final Anual. Los campeones de cada categoría se suman a los equipos que ya tenían su lugar asegurado.</p>
                     <div class="match-stats">
                         <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.05rem;text-align:center;"><i class="fa-solid fa-shield"></i> RESERVA</p>
-                        <p style="margin:0;text-align:center;"><strong>Juventud Unida</strong> está clasificado y aguarda por su rival.</p>
+                        <p style="margin:0;text-align:center;"><strong>Juventud Unida vs Real Imperio FC</strong></p>
+                        <p style="margin:8px 0 0;text-align:center;color:#cbd4d9;">Juventud Unida ya estaba clasificado; Real Imperio FC se suma como campeón del Clausura.</p>
                     </div>
                     <div class="match-stats">
                         <p style="margin:0 0 10px;color:var(--primary-neon);font-weight:800;font-size:1.05rem;text-align:center;"><i class="fa-solid fa-futbol"></i> PRIMERA</p>
-                        <p style="margin:0;text-align:center;"><strong>Real Imperio FC</strong> también aseguró su lugar y espera conocer al otro finalista.</p>
+                        <p style="margin:0;text-align:center;"><strong>Real Imperio FC vs Carlos A. Mayol</strong></p>
+                        <p style="margin:8px 0 0;text-align:center;color:#cbd4d9;">Real Imperio FC ya estaba clasificado; Carlos A. Mayol llega como campeón del Clausura.</p>
                     </div>
-                    <p>Los cruces se completarán cuando estén confirmados los rivales. La Liga compartirá las novedades y la información de la definición a través de sus canales oficiales.</p>
-                    <p>¡Felicitaciones a Juventud Unida y Real Imperio FC por este importante paso!</p>
+                    <p>Los campeones del Clausura buscarán cerrar el año con un nuevo título frente a Juventud Unida y Real Imperio FC. La Liga comunicará próximamente la fecha, el horario y el lugar de cada encuentro.</p>
+                    <p>¡Felicitaciones a los cuatro equipos por alcanzar la definición anual!</p>
                 `
             },
             'noticia-apertura-2027': {

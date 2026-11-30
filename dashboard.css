@@ -205,6 +205,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .fixture-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: .65rem; font-weight: 600; }
 .fixture-meta i { margin-right: 3px; color: var(--green); }
 .fixture-location { display: block; margin-top: 6px; color: var(--muted); font-size: .62rem; font-weight: 500; }
+.fixture-final-winner { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 7px; color: var(--green); font-size: .66rem; font-weight: 900; letter-spacing: .035em; text-transform: uppercase; }
+.fixture-scorers { display: grid; gap: 4px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); color: var(--ink); list-style: none; }
+.fixture-scorers li { display: flex; align-items: center; gap: 7px; font-size: .67rem; font-weight: 700; }
+.fixture-scorers i { color: var(--green); font-size: .68rem; }
+.fixture-final-score { min-width: 48px; padding: 5px 8px; border: 1px solid rgba(201,242,59,.24); border-radius: 9px; color: #f7ffe3 !important; background: linear-gradient(145deg, rgba(201,242,59,.15), rgba(255,255,255,.035)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); font: 900 1.55rem/.9 var(--display) !important; text-align: center; white-space: nowrap; }
 .fixture-empty { margin: 0; padding: 18px 14px; color: var(--muted); font-size: .78rem; text-align: center; }
 .show-more { display: block; width: calc(100% - 28px); margin: 0 14px 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--blue); background: #182631; font-size: .78rem; font-weight: 800; text-align: center; text-decoration: none; }
 .show-more:hover { border-color: var(--blue); background: #1d3042; }
@@ -327,6 +332,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
     .fixture-list { gap: 8px; padding: 10px; }
     .fixture { grid-template-columns: 23px minmax(0, 1fr); gap: 7px; padding: 11px 9px; font-size: .68rem; }
     .fixture-number { font-size: .95rem; }
+    .fixture-final-score { min-width: 42px; padding: 4px 5px; border-radius: 7px; font-size: 1.3rem !important; }
     .fixture-teams { gap: 5px; }
     .fixture-meta { gap: 7px; margin-top: 8px; padding-top: 7px; font-size: .58rem; }
     .fixture-location { margin-top: 5px; font-size: .57rem; }

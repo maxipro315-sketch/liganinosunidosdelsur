@@ -62,12 +62,20 @@ function renderNextFixture() {
     const fixtureList = document.querySelector("#next-fixture-list");
     const fixtureLabel = document.querySelector("#next-fixture-label");
     if (!fixtureList) return;
-    if (fixtureLabel) fixtureLabel.textContent = "Final Clausura · Domingo 29/11";
+    if (fixtureLabel) fixtureLabel.textContent = "Final Clausura · Finalizada el 29/11";
     const finales = [
-        { categoria: "RES", local: "Muni San Basilio", visitante: "Real Imperio FC", hora: "17:00 hs" },
-        { categoria: "1ª", local: "Carlos A. Mayol", visitante: "Confraternidad", hora: "19:00 hs" }
+        { categoria: "RES", ...finalesClausura.reserva },
+        { categoria: "1ª", ...finalesClausura.primera }
     ];
-    fixtureList.innerHTML = finales.map(final => `<article class="fixture"><div class="fixture-number">${final.categoria}</div><div class="fixture-main"><div class="fixture-teams"><span>${final.local}</span><strong>VS</strong><span>${final.visitante}</span></div><div class="fixture-meta"><span><i class="fa-regular fa-clock"></i> ${final.hora}</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span></div><small class="fixture-location"><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</small></div></article>`).join("");
+    fixtureList.innerHTML = finales.map(final => {
+        const goleadores = [...final.goleadoresLocal, ...final.goleadoresVisitante].flatMap(scorer => {
+            const parsed = scorer.match(/^(.*?)\s*\((\d+)\)$/);
+            const nombre = parsed ? parsed[1] : scorer;
+            return Array.from({ length: parsed ? Number(parsed[2]) : 1 }, () => nombre);
+        });
+        const goleadoresMarkup = goleadores.map(nombre => `<li><i class="fa-solid fa-futbol" aria-hidden="true"></i><span>${nombre}</span></li>`).join("");
+        return `<article class="fixture"><div class="fixture-number">${final.categoria}</div><div class="fixture-main"><div class="fixture-teams"><span>${final.local}</span><strong class="fixture-final-score">${final.gl}–${final.gv}</strong><span>${final.visitante}</span></div><div class="fixture-final-winner"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Campeón: ${final.campeon}</div><div class="fixture-meta"><span><i class="fa-regular fa-clock"></i> ${final.hora}</span><span><i class="fa-regular fa-calendar"></i> ${finalesClausura.dia}</span></div><small class="fixture-location"><i class="fa-solid fa-location-dot"></i> ${finalesClausura.cancha}</small><ul class="fixture-scorers">${goleadoresMarkup}</ul></div></article>`;
+    }).join("");
 }
 
 function setCompetition(competition) {

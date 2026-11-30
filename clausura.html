@@ -160,11 +160,31 @@
         .final-category { grid-column: 1 / -1; color: var(--text-muted); font-size: .62rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
         .final-match-card strong { font-size: .84rem; line-height: 1.1; }
         .final-vs { color: var(--primary-neon); font: 900 1rem var(--display); }
+        .final-score { padding: 7px 11px; border: 1px solid rgba(255,255,255,.13); border-radius: 9px; color: #fff; background: rgba(255,255,255,.06); font-size: 1.3rem; }
+        .final-completed-card { display: grid; grid-template-columns: 1fr; justify-items: stretch; gap: 13px; }
+        .final-scoreboard { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; }
+        .final-side { display: grid; grid-template-columns: minmax(0,1fr) 68px; align-items: center; gap: 10px; min-width: 0; }
+        .final-side-away { grid-template-columns: 68px minmax(0,1fr); }
+        .final-side .finalist { min-width: 0; }
+        .final-side .finalist strong { max-width: 100%; }
+        .final-match-card .final-goal-number { display: grid; place-items: center; min-width: 64px; min-height: 64px; padding: 5px; border: 1px solid rgba(201,242,59,.25); border-radius: 14px; color: #fff; background: linear-gradient(145deg, rgba(201,242,59,.14), rgba(255,255,255,.045)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 20px rgba(0,0,0,.2); font: 900 2.8rem/.9 var(--display); text-align: center; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+        .final-score-separator { color: #dce3e7; font: 800 1.55rem var(--display); }
+        .final-champion-line { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(201,242,59,.3); border-radius: 999px; color: var(--primary-neon); background: rgba(201,242,59,.08); font-size: .69rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+        .final-champion-line i { font-size: .78rem; }
         .finalist { display: grid; justify-items: center; gap: 9px; min-width: 0; }
         .finalist img { width: 54px; height: 54px; padding: 5px; border: 1px solid var(--border-glass); border-radius: 50%; object-fit: contain; background: rgba(255,255,255,.07); }
         .finalist strong { max-width: 160px; }
         .final-match-details { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 7px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.09); color: var(--text-muted); font-size: .68rem; font-weight: 700; }
         .final-match-details i { margin-right: 5px; color: var(--primary-neon); }
+        .final-result-info { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 16px; color: #c5cdd2; font-size: .7rem; }
+        .final-result-info i { margin-right: 5px; color: var(--primary-neon); }
+        .final-result-info strong { color: var(--primary-neon); font-size: .68rem; text-transform: uppercase; }
+        .final-goals-section { width: 100%; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.09); text-align: left; }
+        .final-goals-heading { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: .61rem; font-weight: 900; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+        .final-goals-list { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .final-goals-list li { display: flex; align-items: center; gap: 8px; color: #dce4e8; font-size: .69rem; font-weight: 650; }
+        .final-goals-list i { color: var(--primary-neon); font-size: .72rem; }
+        .final-goals-empty { color: var(--text-muted) !important; }
 
         /* === TABLAS DE POSICIONES === */
         .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -424,6 +444,18 @@
             .final-status { padding: 6px 8px; font-size: .56rem; }
             .final-match-grid { grid-template-columns: 1fr; gap: 9px; }
             .final-match-details { gap: 8px 12px; font-size: .61rem; }
+            .final-result-info { justify-content: center; font-size: .62rem; }
+            .final-scoreboard { gap: 6px; }
+            .final-side { grid-template-columns: minmax(0,1fr) 48px; gap: 4px; }
+            .final-side-away { grid-template-columns: 48px minmax(0,1fr); }
+            .final-side .finalist { gap: 6px; }
+            .final-side .finalist img { width: 42px; height: 42px; }
+            .final-side .finalist strong { font-size: .68rem; line-height: 1.05; overflow-wrap: anywhere; }
+            .final-match-card .final-goal-number { min-width: 44px; min-height: 48px; padding: 3px; border-radius: 10px; font-size: 2.15rem; }
+            .final-score-separator { font-size: 1.05rem; }
+            .final-champion-line { padding: 8px 9px; font-size: .61rem; }
+            .final-goals-list { grid-template-columns: 1fr; gap: 7px; }
+            .final-goals-list li { font-size: .65rem; }
             main { padding: 0 10px; margin-top: 110px; }
             .section-title { font-size: 1.8rem; }
             
@@ -547,7 +579,7 @@
             <a class="back-to-championship" href="campeonato.html"><i class="fa-solid fa-arrow-left"></i> Volver al campeonato</a>
             <h2 class="section-title">Torneo Clausura</h2>
             <p class="section-subtitle">Temporada 2026</p>
-            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 28/11/2026</p>
+            <p class="data-updated"><i class="fa-regular fa-clock"></i> Última actualización: 30/11/2026</p>
         </div>
         
         <!-- === SECCIÓN SLIDESHOW DE SPONSORS === -->
@@ -759,10 +791,10 @@
         </div>
 
         <section class="clausura-final-section section-hidden" aria-labelledby="clausura-final-title">
-            <div class="clausura-final-heading"><div><p class="section-kicker">Definición del torneo</p><h2 id="clausura-final-title">Final</h2></div><span class="final-status"><i class="fa-solid fa-trophy"></i> Clausura 2026</span></div>
+            <div class="clausura-final-heading"><div><p class="section-kicker">Definición del torneo</p><h2 id="clausura-final-title">Final Clausura</h2></div><span class="final-status"><i class="fa-solid fa-trophy"></i> Finalizada · 29/11/2026</span></div>
             <div class="final-match-grid">
-                <article class="final-match-card"><span class="final-category">Reserva</span><span class="finalist"><img src="Teams/muni-san-basilio.webp" alt="Escudo de Muni San Basilio"><strong>Muni San Basilio</strong></span><span class="final-vs">VS</span><span class="finalist"><img src="Teams/real-imperio-fc.webp" alt="Escudo de Real Imperio FC"><strong>Real Imperio FC</strong></span><div class="final-match-details"><span><i class="fa-regular fa-clock"></i> 17:00 hs</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span><span><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</span></div></article>
-                <article class="final-match-card"><span class="final-category">Primera</span><span class="finalist"><img src="Teams/carlos-a-mayol.webp" alt="Escudo de Carlos A. Mayol"><strong>Carlos A. Mayol</strong></span><span class="final-vs">VS</span><span class="finalist"><img src="Teams/confraternidad.webp" alt="Escudo de Confraternidad"><strong>Confraternidad</strong></span><div class="final-match-details"><span><i class="fa-regular fa-clock"></i> 19:00 hs</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span><span><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</span></div></article>
+                <article class="final-match-card"><span class="final-category">Reserva</span><span class="finalist"><img src="Teams/muni-san-basilio.webp" alt="Escudo de Muni San Basilio"><strong>Muni San Basilio</strong></span><span class="final-vs final-score">0–2</span><span class="finalist"><img src="Teams/real-imperio-fc.webp" alt="Escudo de Real Imperio FC"><strong>Real Imperio FC</strong></span><div class="final-match-details"><span><i class="fa-regular fa-clock"></i> 17:00 hs</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span><span><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</span></div><div class="final-result-info"><span><i class="fa-solid fa-futbol"></i> Quintero Máximo · Torres Fran</span><strong><i class="fa-solid fa-trophy"></i> Campeón: Real Imperio FC</strong></div></article>
+                <article class="final-match-card"><span class="final-category">Primera</span><span class="finalist"><img src="Teams/carlos-a-mayol.webp" alt="Escudo de Carlos A. Mayol"><strong>Carlos A. Mayol</strong></span><span class="final-vs final-score">3–0</span><span class="finalist"><img src="Teams/confraternidad.webp" alt="Escudo de Confraternidad"><strong>Confraternidad</strong></span><div class="final-match-details"><span><i class="fa-regular fa-clock"></i> 19:00 hs</span><span><i class="fa-regular fa-calendar"></i> Domingo 29/11/2026</span><span><i class="fa-solid fa-location-dot"></i> Club Atlético Adelia María</span></div><div class="final-result-info"><span><i class="fa-solid fa-futbol"></i> Sibona Valentín (2) · Lima Silvio</span><strong><i class="fa-solid fa-trophy"></i> Campeón: Carlos A. Mayol</strong></div></article>
             </div>
         </section>
     </main>
@@ -1326,6 +1358,33 @@
 
         // INICIALIZACIÓN
         document.addEventListener('DOMContentLoaded', () => {
+            const finalesGrid = document.querySelector('.clausura-final-section .final-match-grid');
+            if (finalesGrid && typeof finalesClausura !== 'undefined') {
+                const finalGoalRows = scorers => {
+                    const rows = scorers.flatMap(scorer => {
+                        const parsed = scorer.match(/^(.*?)\s*\((\d+)\)$/);
+                        const nombre = parsed ? parsed[1] : scorer;
+                        const cantidad = parsed ? Number(parsed[2]) : 1;
+                        return Array.from({ length: cantidad }, () => `<li><i class="fa-solid fa-futbol" aria-hidden="true"></i><span>${nombre}</span></li>`);
+                    });
+                    return rows.length ? rows.join('') : '<li class="final-goals-empty">Sin goles convertidos</li>';
+                };
+                finalesGrid.innerHTML = ['reserva', 'primera'].map(categoria => {
+                    const final = finalesClausura[categoria];
+                    const goleadores = [...final.goleadoresLocal, ...final.goleadoresVisitante];
+                    return `<article class="final-match-card final-completed-card">
+                        <span class="final-category">${categoria === 'reserva' ? 'Reserva' : 'Primera'}</span>
+                        <div class="final-scoreboard">
+                            <div class="final-side"><span class="finalist"><img src="${getFoto(final.local)}" alt="Escudo de ${final.local}"><strong>${final.local}</strong></span><strong class="final-goal-number">${final.gl}</strong></div>
+                            <span class="final-score-separator">–</span>
+                            <div class="final-side final-side-away"><strong class="final-goal-number">${final.gv}</strong><span class="finalist"><img src="${getFoto(final.visitante)}" alt="Escudo de ${final.visitante}"><strong>${final.visitante}</strong></span></div>
+                        </div>
+                        <div class="final-champion-line"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Campeón del Clausura · ${final.campeon}</div>
+                        <div class="final-match-details"><span><i class="fa-regular fa-clock"></i> ${final.hora}</span><span><i class="fa-regular fa-calendar"></i> ${finalesClausura.dia}</span><span><i class="fa-solid fa-location-dot"></i> ${finalesClausura.cancha}</span></div>
+                        <div class="final-goals-section"><span class="final-goals-heading">Goles del partido</span><ul class="final-goals-list">${finalGoalRows(goleadores)}</ul></div>
+                    </article>`;
+                }).join('');
+            }
             renderWheelStandings('primera', 'vuelta');
             renderWheelStandings('reserva', 'vuelta');
             document.querySelectorAll('.wheel-switch').forEach(group => {
