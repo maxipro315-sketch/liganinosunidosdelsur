@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d12">
+    <title>Noticia | Liga Niños Unidos Del Sur</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/mkqpYh73/Logo-Liga.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="memorial.css">
+    <script src="memorial.js" defer></script>
+    <style>
+        :root { --primary-neon: var(--green); --gold-1: #f1c14b; --border-glass: var(--line); --bg-base: var(--bg); --text-main: var(--ink); --text-muted: var(--muted); }
+        .news-detail-shell { max-width: 1100px; margin: 0 auto; padding: clamp(20px, 4vw, 48px); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; background: linear-gradient(145deg, rgba(17,27,35,.92), rgba(8,14,19,.82)); box-shadow: 0 30px 80px rgba(0,0,0,.24); }
+        .news-detail-back { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 27px; color: #a4b2ba; font-size: .72rem; font-weight: 800; text-decoration: none; text-transform: uppercase; }
+        .news-detail-back:hover { color: #fff; }
+        .news-detail-header { max-width: 920px; margin: 0 auto 25px; }
+        .news-detail-tag { display: inline-flex; padding: 6px 10px; border: 1px solid rgba(93,150,255,.22); border-radius: 6px; color: #8bb4ff; background: rgba(93,150,255,.08); font-size: .64rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+        .news-detail-date { display: inline-flex; align-items: center; gap: 7px; margin-left: 9px; color: var(--muted); font-size: .68rem; font-weight: 700; }
+        .news-detail-title { margin: 15px 0 0; color: var(--ink); font: 900 clamp(2.4rem, 6vw, 4.8rem)/.88 var(--display); text-transform: uppercase; }
+        .news-detail-image { display: block; width: 100%; max-height: 530px; margin: 0 auto 28px; border: 1px solid var(--line); border-radius: 15px; object-fit: cover; background: #0b1218; }
+        .news-detail-content { max-width: 920px; margin: 0 auto; color: #d2dbe0; font: 400 .94rem/1.8 var(--sans); }
+        .news-detail-content p { margin: 0 0 17px; }
+        .news-detail-content strong { color: #fff; font-weight: 800; }
+        .news-detail-content h4 { margin: 26px 0 12px; color: var(--green); font: 800 1.3rem/1 var(--display); text-transform: uppercase; }
+        .news-detail-content img { max-width: 100%; height: auto; }
+        .news-detail-content ul { line-height: 1.8; }
+        .news-detail-content .match-stats { margin: 22px 0; padding: 18px; border: 1px solid rgba(201,242,59,.22); border-radius: 12px; background: rgba(201,242,59,.045); }
+        .news-detail-content a:not([style]) { color: var(--blue); }
+        .news-unavailable { max-width: 700px; margin: 40px auto; color: var(--ink); text-align: center; }
+        .news-unavailable p { color: var(--muted); }
+        @media (max-width: 620px) {
+            .news-detail-shell { padding: 21px 14px 28px; border-radius: 16px; }
+            .news-detail-back { margin-bottom: 20px; }
+            .news-detail-header { margin-bottom: 19px; }
+            .news-detail-image { max-height: 300px; margin-bottom: 20px; border-radius: 11px; }
+            .news-detail-content { font-size: .84rem; line-height: 1.7; }
+            .news-detail-content .match-stats { padding: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Liga Niños Unidos Del Sur, inicio">
+                <img src="https://i.postimg.cc/mkqpYh73/Logo-Liga.png" alt="Escudo de la Liga Niños Unidos Del Sur">
+                <span class="brand-copy"><strong>Liga del Sur</strong><span>Sitio oficial</span></span>
+            </a>
+            <p class="side-label">Centro de competencia</p>
+            <nav class="nav-list" aria-label="Navegación principal">
+                <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Resumen</span></a>
+                <a class="nav-link active" href="noticias.html"><i class="fa-regular fa-newspaper"></i><span>Noticias</span></a>
+                <a class="nav-link" href="campeonato.html"><i class="fa-solid fa-layer-group"></i><span>Campeonato</span></a>
+            </nav>
+        </aside>
+        <main class="main">
+            <article class="news-detail-shell" id="news-article" aria-live="polite">
+                <a class="news-detail-back" href="noticias.html"><i class="fa-solid fa-arrow-left"></i> Volver a noticias</a>
+                <div class="news-unavailable"><i class="fa-regular fa-newspaper"></i><p>Buscando la noticia…</p></div>
+            </article>
+        </main>
+    </div>
+    <script>
+        const articleId = new URLSearchParams(window.location.search).get('id');
+        let article = null;
+        try { article = JSON.parse(localStorage.getItem(`lnus-news-${articleId}`) || 'null'); } catch { article = null; }
+        if (!article) {
+            try { article = JSON.parse(sessionStorage.getItem(`lnus-news-${articleId}`) || 'null'); } catch { article = null; }
+        }
+
+        const articleRoot = document.getElementById('news-article');
+        if (!article || article.id !== articleId) {
+            articleRoot.querySelector('.news-unavailable').innerHTML = '<i class="fa-regular fa-newspaper"></i><h1 class="news-detail-title">Noticia no disponible</h1><p>Volvé al listado de Noticias y seleccioná una publicación para leerla.</p>';
+        } else {
+            document.title = `${article.title} | Liga Niños Unidos Del Sur`;
+            const image = article.image ? `<img class="news-detail-image" src="${article.image}" alt="${article.title}" fetchpriority="high">` : '';
+            articleRoot.innerHTML = `<a class="news-detail-back" href="noticias.html"><i class="fa-solid fa-arrow-left"></i> Volver a noticias</a><header class="news-detail-header"><span class="news-detail-tag">${article.tag}</span><span class="news-detail-date"><i class="fa-regular fa-calendar"></i> ${article.date}</span><h1 class="news-detail-title">${article.title}</h1></header>${image}<div class="news-detail-content">${article.content}</div>`;
+        }
+    </script>
+</body>
+</html>

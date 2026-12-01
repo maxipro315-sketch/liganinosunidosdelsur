@@ -16,6 +16,7 @@ const competitions = {
 };
 
 function renderStandings() {
+    if (!document.querySelector("#standings-body")) return;
     const data = competitions[activeCompetition];
     const competitionLabel = document.querySelector("#competition-label");
     if (competitionLabel) competitionLabel.textContent = data.label;
@@ -130,6 +131,47 @@ document.addEventListener("DOMContentLoaded", () => {
             const dot = document.createElement("button");
             dot.type = "button";
             dot.setAttribute("aria-label", `Ver auspiciante ${index + 1}`);
+            dot.addEventListener("click", () => { showSlide(index); restart(); });
+            dots?.appendChild(dot);
+        });
+        previous?.addEventListener("click", () => { showSlide(current - 1); restart(); });
+        next?.addEventListener("click", () => { showSlide(current + 1); restart(); });
+        carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
+        carousel.addEventListener("mouseleave", restart);
+        carousel.addEventListener("focusin", () => window.clearInterval(timer));
+        carousel.addEventListener("focusout", restart);
+        showSlide(0);
+        restart();
+    });
+
+    document.querySelectorAll("[data-news-carousel]").forEach(carousel => {
+        const slides = [...carousel.querySelectorAll(".home-news-slide")];
+        const dots = carousel.querySelector(".home-news-dots");
+        const previous = carousel.querySelector(".home-news-prev");
+        const next = carousel.querySelector(".home-news-next");
+        let current = 0;
+        let timer;
+        const showSlide = index => {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, slideIndex) => {
+                const active = slideIndex === current;
+                slide.classList.toggle("active", active);
+                slide.setAttribute("aria-hidden", String(!active));
+                slide.tabIndex = active ? 0 : -1;
+            });
+            dots?.querySelectorAll("button").forEach((dot, dotIndex) => {
+                dot.classList.toggle("active", dotIndex === current);
+                dot.setAttribute("aria-current", String(dotIndex === current));
+            });
+        };
+        const restart = () => {
+            window.clearInterval(timer);
+            timer = window.setInterval(() => showSlide(current + 1), 6000);
+        };
+        slides.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", `Ver noticia destacada ${index + 1}`);
             dot.addEventListener("click", () => { showSlide(index); restart(); });
             dots?.appendChild(dot);
         });

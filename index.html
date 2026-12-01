@@ -43,18 +43,36 @@
                 <div class="welcome-copy"><p class="welcome-kicker">Bienvenidos al sitio oficial</p><h2 id="welcome-title">La pasión de la liga, en un solo lugar</h2><p>Posiciones, goleadores, noticias y toda la competencia.</p><a class="welcome-link" href="campeonato.html">Ir al campeonato <i class="fa-solid fa-arrow-right"></i></a></div>
             </section>
 
-            <div class="dashboard-grid">
-                <section class="panel standings-panel" id="posiciones" aria-labelledby="table-caption">
-                    <div class="panel-head"><div><h2 class="panel-title">Posiciones</h2><p class="panel-subtitle" id="table-caption">Primera · Top 3</p></div><span class="badge"><i class="fa-solid fa-shield-halved"></i> Oficial</span></div>
-                    <div class="table-wrap"><table class="standings"><thead><tr><th scope="col">#</th><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">PTS</th></tr></thead><tbody id="standings-body"></tbody></table></div>
-                </section>
-
+            <div class="dashboard-grid home-finals-grid">
                 <section class="panel fixture-panel" aria-labelledby="fixture-title">
                     <div class="panel-head"><div><h2 class="panel-title" id="fixture-title">Resultados de las finales</h2><p class="panel-subtitle" id="next-fixture-label">Final Clausura</p></div><span class="badge"><i class="fa-solid fa-trophy"></i> Finalizadas</span></div>
                     <div class="fixture-list" id="next-fixture-list"></div>
-                    <a class="show-more" href="campeonato.html"><i class="fa-solid fa-arrow-right"></i> Ver campeonato completo</a>
+                    <a class="show-more" href="clausura.html"><i class="fa-solid fa-arrow-right"></i> Ver Clausura completo</a>
+                </section>
+
+                <section class="panel annual-home-panel" aria-labelledby="annual-home-title">
+                    <div class="panel-head"><div><h2 class="panel-title" id="annual-home-title">Final Anual</h2><p class="panel-subtitle">Cruces confirmados · Temporada 2026</p></div><span class="badge"><i class="fa-solid fa-trophy"></i> Definida</span></div>
+                    <div class="annual-home-list">
+                        <article class="annual-home-match"><span class="annual-home-category">Reserva</span><div class="annual-home-teams"><span><img src="https://i.postimg.cc/xjpKMwbk/Escudo-GL-removebg-preview.png" alt=""><strong>Juventud Unida</strong></span><b>VS</b><span><img src="Teams/real-imperio-fc.webp" alt=""><strong>Real Imperio FC</strong></span></div></article>
+                        <article class="annual-home-match"><span class="annual-home-category">Primera</span><div class="annual-home-teams"><span><img src="Teams/real-imperio-fc.webp" alt=""><strong>Real Imperio FC</strong></span><b>VS</b><span><img src="Teams/carlos-a-mayol.webp" alt=""><strong>Carlos A. Mayol</strong></span></div></article>
+                    </div>
+                    <a class="show-more" href="final.html"><i class="fa-solid fa-arrow-right"></i> Ver Final Anual</a>
                 </section>
             </div>
+
+            <section class="home-news" aria-labelledby="home-news-title" data-news-carousel>
+                <div class="home-news-heading"><div><p class="eyebrow">Historias que marcan la temporada</p><h2 id="home-news-title">Noticias destacadas</h2></div><a href="noticias.html">Todas las noticias <i class="fa-solid fa-arrow-right"></i></a></div>
+                <div class="home-news-stage">
+                    <button class="home-news-control home-news-prev" type="button" aria-label="Noticia anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="home-news-track">
+                        <a class="home-news-slide active" href="camino-campeones.html" aria-label="Leer El camino de los campeones"><img src="https://i.ibb.co/7tpcY5Hr/Mayol-y-su-gente.jpg" alt="Mayol y su gente celebrando"><span class="home-news-copy"><small>Historias de campeones</small><strong>El camino de los campeones</strong><span>Las remontadas de Mayol y Real Imperio rumbo a la consagración.</span><b>Leer la historia <i class="fa-solid fa-arrow-right"></i></b></span></a>
+                        <a class="home-news-slide" href="noticias.html?articulo=noticia-clasificados-anual" aria-label="Leer Confirmados los cruces de la Final Anual"><img src="https://i.ibb.co/Mk6zNBxQ/Finales-Anuales.png" alt="Finales Anuales 2026"><span class="home-news-copy"><small>Torneo Anual</small><strong>Final Anual confirmada</strong><span>Ya están definidos los cruces de Reserva y Primera.</span><b>Conocer los cruces <i class="fa-solid fa-arrow-right"></i></b></span></a>
+                        <a class="home-news-slide" href="noticias.html?articulo=noticia-apertura-2027" aria-label="Leer convocatoria de inscripciones 2027"><img src="FotoBanner.png" alt="Convocatoria para equipos de la temporada 2027"><span class="home-news-copy"><small>Convocatoria · 2027</small><strong>Inscripciones abiertas</strong><span>Invitamos a los equipos a sumarse al próximo Apertura.</span><b>Cómo participar <i class="fa-solid fa-arrow-right"></i></b></span></a>
+                    </div>
+                    <button class="home-news-control home-news-next" type="button" aria-label="Siguiente noticia"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="home-news-dots" aria-label="Elegir noticia destacada"></div>
+            </section>
 
             <section class="shortcut-section" aria-labelledby="shortcuts-title">
                 <div class="shortcut-heading">
