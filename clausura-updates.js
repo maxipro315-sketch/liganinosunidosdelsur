@@ -69,4 +69,99 @@ const finalesClausura = {
     sumarGoles(goleadoresDataReserva, "Fran Torres", "Real Imperio FC", 1);
     sumarGoles(goleadoresDataPrimera, "Sibona Valentin", "Carlos A. Mayol", 2);
     sumarGoles(goleadoresDataPrimera, "Silvio Lima", "Carlos A. Mayol", 1);
+
+    // La tabla se deriva de los goleadores cargados en cada partido y las finales.
+    const normalizarNombreCompleto = nombre => Array.from(nombre.normalize("NFD"))
+        .filter(caracter => caracter.charCodeAt(0) < 768)
+        .join("")
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .sort()
+        .join(" ");
+    const aliasesGoleadores = {
+        "primera|Carlos A. Mayol|lima": "lima silvio",
+        "primera|Carlos A. Mayol|quiroga": "jeremias quiroga",
+        "reserva|Muni San Basilio|arias": "arias mayco",
+        "reserva|Muni San Basilio|pissini": "matias pissinis",
+        "reserva|Carlos A. Mayol|gonzales": "gonzales marcos"
+    };
+    const nombresPreferidosGoleadores = {
+        "primera|Real Imperio FC|azcurra carlos": "Carlos Azcurra"
+    };
+    const golesIndividualesAcreditados = {
+        // La resoluciÃ³n anulÃ³ el resultado del partido, pero el gol de Fran Torres se conserva para su estadÃ­stica individual.
+        reserva: [{ nombre: "Fran Torres", equipo: "Real Imperio FC", goles: 1 }]
+    };
+    const nombresCasiIguales = (a, b) => {
+        if (Math.abs(a.length - b.length) > 1) return false;
+        let i = 0, j = 0, diferencias = 0;
+        while (i < a.length && j < b.length) {
+            if (a[i] === b[j]) { i++; j++; continue; }
+            if (++diferencias > 1) return false;
+            if (a.length >= b.length) i++;
+            if (b.length >= a.length) j++;
+        }
+        return diferencias + (i < a.length || j < b.length ? 1 : 0) <= 1;
+    };
+    const recalcularGoleadores = (categoria, lista) => {
+        const nombresPrevios = [...lista];
+        const grupos = [];
+        const registrarGol = (equipo, registro) => {
+            if (/en contra|autogol/i.test(registro)) return;
+            const marcador = registro.lastIndexOf("(");
+            const sufijo = marcador >= 0 && registro.endsWith(")") ? registro.slice(marcador + 1, -1) : "";
+            const goles = sufijo && Number.isInteger(Number(sufijo)) ? Number(sufijo) : 1;
+            const nombre = sufijo && Number.isInteger(Number(sufijo)) ? registro.slice(0, marcador).trim() : registro.trim();
+            const claveOriginal = normalizarNombreCompleto(nombre);
+            const alias = aliasesGoleadores[`${categoria}|${equipo}|${claveOriginal}`];
+            const clave = alias || claveOriginal;
+            let grupo = grupos.find(item => item.equipo === equipo && (item.clave === clave || nombresCasiIguales(item.clave, clave)));
+            if (!grupo) {
+                grupo = { equipo, clave, goles: 0, variantes: [] };
+                grupos.push(grupo);
+            }
+            grupo.goles += goles;
+            grupo.variantes.push(nombre);
+        };
+
+        (resultadosHistoricos[categoria] || []).forEach(fecha => (fecha.partidos || []).forEach(partido => {
+            if (!Number.isInteger(Number(partido.gl)) || !Number.isInteger(Number(partido.gv))) return;
+            const equipos = [partido.local, partido.visitante];
+            const partidoDePotreroSinEstadistica = ["f7", "f8", "f9"].includes(fecha.id) && equipos.includes("Potrero FC");
+            const reservaPorIncomparecencia = categoria === "reserva" && fecha.id === "f6" &&
+                equipos.includes("Real Imperio FC") && equipos.includes("Potrero FC");
+            const juvenRealPorIncomparecencia = fecha.id === "f8" &&
+                equipos.includes("Juventud Unida") && equipos.includes("Real Imperio FC");
+            if (partidoDePotreroSinEstadistica || reservaPorIncomparecencia || juvenRealPorIncomparecencia) return;
+            (partido.goleadoresLocal || []).forEach(nombre => registrarGol(partido.local, nombre));
+            (partido.goleadoresVisitante || []).forEach(nombre => registrarGol(partido.visitante, nombre));
+        }));
+        const final = finalesClausura[categoria];
+        [[final.local, final.goleadoresLocal], [final.visitante, final.goleadoresVisitante]].forEach(([equipo, nombres]) =>
+            (nombres || []).forEach(nombre => registrarGol(equipo, nombre))
+        );
+        (golesIndividualesAcreditados[categoria] || []).forEach(gol =>
+            registrarGol(gol.equipo, `${gol.nombre} (${gol.goles})`)
+        );
+
+        const resultado = grupos.map(grupo => {
+            const preferido = nombresPrevios.find(jugador => jugador.equipo === grupo.equipo &&
+                (normalizarNombreCompleto(jugador.nombre) === grupo.clave || nombresCasiIguales(normalizarNombreCompleto(jugador.nombre), grupo.clave)));
+            const nombre = nombresPreferidosGoleadores[`${categoria}|${grupo.equipo}|${grupo.clave}`] ||
+                preferido?.nombre || [...grupo.variantes].sort((a, b) => b.length - a.length)[0];
+            return { nombre, equipo: grupo.equipo, goles: grupo.goles, escudo: getFoto(grupo.equipo) };
+        }).sort((a, b) => {
+            if (a.goles !== b.goles) return b.goles - a.goles;
+            const prioridad = { "Sibona Valentin": 0, "Carlos Azcurra": 1, "Allen Yrusta": 2 };
+            const prioridadA = prioridad[a.nombre] ?? 2;
+            const prioridadB = prioridad[b.nombre] ?? 2;
+            return prioridadA - prioridadB || a.nombre.localeCompare(b.nombre, "es");
+        });
+        lista.splice(0, lista.length, ...resultado);
+    };
+    recalcularGoleadores("primera", goleadoresDataPrimera);
+    recalcularGoleadores("reserva", goleadoresDataReserva);
 })();

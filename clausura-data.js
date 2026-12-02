@@ -23,10 +23,10 @@ const resultadosHistoricos = {
         { id: "f1", nombre: "FECHA 1", libre: "-", partidos: [
             { local: "Confraternidad", gl: 2, visitante: "Carlos A. Mayol", gv: 1, dia: "09/08/2026", cancha: "El Bosque", goleadoresLocal: ["Díaz Cristian", "Bonzanini Lázaro"], goleadoresVisitante: ["Boaglio Tomas"] },
             { local: "Muni San Basilio", gl: 2, visitante: "Juventud Unida", gv: 3, dia: "09/08/2026", cancha: "San Basilio", goleadoresLocal: ["Coppini Facundo", "Moriondo Tomás"], goleadoresVisitante: ["Gutiérrez Ezequiel", "Toledo Gabriel", "Moyano Francisco"] },
-            { local: "Potrero FC", gl: 2, visitante: "Real Imperio FC", gv: 2, dia: "09/08/2026", cancha: "Renato Cesarini", goleadoresLocal: ["Lucero Jeremías", "Axel Quevedo"], goleadoresVisitante: ["Cardetti Daniel", "Azcurra Pablo"] }
+            { local: "Potrero FC", gl: 2, visitante: "Real Imperio FC", gv: 2, dia: "09/08/2026", cancha: "Renato Cesarini", goleadoresLocal: ["Lucero Jeremías", "Axel Quevedo"], goleadoresVisitante: ["Cardetti Daniel", "Carlos Azcurra"] }
         ]},
         { id: "f2", nombre: "FECHA 2", libre: "-", partidos: [
-            { local: "Real Imperio FC", gl: 1, visitante: "Confraternidad", gv: 1, dia: "16/08/2026", cancha: "Pucara IV", goleadoresLocal: [], goleadoresVisitante: ["Aimar Bruno"] },
+            { local: "Real Imperio FC", gl: 1, visitante: "Confraternidad", gv: 1, dia: "16/08/2026", cancha: "Pucara IV", goleadoresLocal: ["Carlos Azcurra"], goleadoresVisitante: ["Aimar Bruno"] },
             { local: "Carlos A. Mayol", gl: 3, visitante: "Muni San Basilio", gv: 1, dia: "23/08/2026", cancha: "El Mayol", goleadoresLocal: ["Quiroga Jeremías", "Lima Silvio", "Cejas Alexis"], goleadoresVisitante: ["Yrusta Allen"] },
             { local: "Potrero FC", gl: 4, visitante: "Juventud Unida", gv: 0, dia: "23/08/2026", cancha: "Pucara IV", goleadoresLocal: ["Christopher Escudero", "Jeremías Lucero (2)", "Facundo Torres"], goleadoresVisitante: [] }
         ]},
@@ -46,7 +46,7 @@ const resultadosHistoricos = {
                 { local: "Muni San Basilio", gl: 1, visitante: "Potrero FC", gv: 0, dia: "20/09/2026", cancha: "San Basilio", localidad: "San Basilio, Provincia de Córdoba", goleadoresLocal: ["Ramonda Gastón"], goleadoresVisitante: [] }
         ]},
         { id: "f6", nombre: "FECHA 6", partidos: [
-            { local: "Real Imperio FC", gl: 4, visitante: "Potrero FC", gv: 2, dia: "27/09/2026", cancha: "Asociación Atlética Banda Norte", localidad: "Río Cuarto, Provincia de Córdoba", goleadoresLocal: ["Azcurra Carlos", "González Michael", "Alfaro Leandro", "Martinez Nazareno", "En Contra (Potrero FC)"], goleadoresVisitante: ["Juarez Agustin"] },
+            { local: "Real Imperio FC", gl: 4, visitante: "Potrero FC", gv: 2, dia: "27/09/2026", cancha: "Asociación Atlética Banda Norte", localidad: "Río Cuarto, Provincia de Córdoba", goleadoresLocal: ["Azcurra Carlos", "González Michael", "Alfaro Leandro", "Martinez Nazareno"], goleadoresVisitante: ["Juarez Agustin", "En Contra (Real Imperio FC)"] },
             { local: "Carlos A. Mayol", gl: 1, visitante: "Confraternidad", gv: 0, dia: "27/09/2026", cancha: "El Mayol", localidad: "Huanchilla, Provincia de Córdoba", goleadoresLocal: ["Sibona Valentin"], goleadoresVisitante: [] },
             { local: "Juventud Unida", gl: 1, visitante: "Muni San Basilio", gv: 1, dia: "27/09/2026", cancha: "Predio Ramón J. Carcano", localidad: "General Levalle, Provincia de Córdoba", goleadoresLocal: ["Gabriel Toledo"], goleadoresVisitante: ["Canciano Francisco"] }
         ]},
@@ -189,6 +189,30 @@ const vallaInvictaReserva = [
     { nombre: "Saucedo Julio", equipo: "Confraternidad", partidos: 1, escudo: getFoto("Confraternidad") },
     { nombre: "Carlos Vera", equipo: "Juventud Unida", partidos: 1, escudo: getFoto("Juventud Unida") }
 ];
+
+const normalizarPortero = nombre => Array.from(nombre.normalize("NFD"))
+    .filter(caracter => caracter.charCodeAt(0) < 768)
+    .join("")
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort()
+    .join(" ");
+const registrarVallaInvicta = (lista, nombre, equipo, partidos) => {
+    const portero = lista.find(item => item.equipo === equipo && normalizarPortero(item.nombre) === normalizarPortero(nombre));
+    if (portero) portero.partidos = partidos;
+    else lista.push({ nombre, equipo, partidos, escudo: getFoto(equipo) });
+};
+registrarVallaInvicta(vallaInvictaPrimera, "Gonzalez Santiago", "Real Imperio FC", 1);
+registrarVallaInvicta(vallaInvictaPrimera, "Canavessio", "Muni San Basilio", 2);
+registrarVallaInvicta(vallaInvictaPrimera, "Ferrarese Gustavo", "Carlos A. Mayol", 3);
+// Fecha 6: Real Imperio–Potrero se jugó 0–0; el 2–0 posterior fue administrativo.
+// Se acredita la valla a Pérez Nahuel, pero no a Potrero porque su arquero no pudo confirmarse.
+registrarVallaInvicta(vallaInvictaReserva, "Perez Nahuel", "Real Imperio FC", 5);
+registrarVallaInvicta(vallaInvictaReserva, "Javier Morales", "Carlos A. Mayol", 2);
+registrarVallaInvicta(vallaInvictaReserva, "Gabelle Mauro", "Muni San Basilio", 1);
 
 const goleadoresDataReserva = [
     { nombre: "Joaquín Trigo", equipo: "Carlos A. Mayol", goles: 8, escudo: getFoto("Carlos A. Mayol") },

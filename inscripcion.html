@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Formulario de inscripción de clubes a la Liga Niños Unidos del Sur para la temporada 2027.">
+    <meta name="theme-color" content="#080d12">
+    <title>Inscripción a la Liga 2027 | Liga Niños Unidos Del Sur</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/mkqpYh73/Logo-Liga.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="memorial.css">
+    <script src="memorial.js" defer></script>
+    <style>
+        :root { --form-ink:#eef4f5; --form-muted:#9aabb4; --form-line:rgba(255,255,255,.11); --form-green:#c9f23b; --form-surface:#111c24; }
+        .registration-page { max-width:1100px; margin:0 auto; padding:clamp(16px,3vw,36px); }
+        .registration-back { display:inline-flex; align-items:center; gap:9px; margin-bottom:20px; color:var(--form-muted); font-size:.73rem; font-weight:800; text-decoration:none; text-transform:uppercase; }
+        .registration-back:hover { color:var(--form-green); }
+        .registration-intro,.registration-form-card { overflow:hidden; border:1px solid var(--form-line); border-radius:20px; background:linear-gradient(145deg,#15232d,#0d151b); box-shadow:0 22px 60px rgba(0,0,0,.2); }
+        .registration-intro { position:relative; margin-bottom:20px; padding:clamp(24px,5vw,52px); }
+        .registration-intro::after { position:absolute; right:-90px; top:-130px; width:330px; height:330px; border:1px solid rgba(201,242,59,.14); border-radius:50%; box-shadow:0 0 0 25px rgba(201,242,59,.025),0 0 0 55px rgba(201,242,59,.02); content:""; pointer-events:none; }
+        .registration-kicker { margin:0 0 9px; color:var(--form-green); font-size:.68rem; font-weight:900; letter-spacing:.17em; text-transform:uppercase; }
+        .registration-intro h1 { position:relative; z-index:1; max-width:800px; margin:0; color:var(--form-ink); font:900 clamp(2.5rem,6vw,4.7rem)/.88 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+        .registration-intro h1 span { color:var(--form-green); }
+        .registration-intro h2 { margin:28px 0 9px; color:var(--form-green); font:800 1.45rem/1 "Barlow Condensed",sans-serif; letter-spacing:.05em; }
+        .registration-intro p { max-width:900px; margin:10px 0 0; color:#c3ced2; font-size:.88rem; line-height:1.72; }
+        .registration-intro .registration-section-title { margin-top:25px; }
+        .registration-rules-card { margin:0 0 20px; padding:clamp(18px,4vw,30px); border:1px solid var(--form-line); border-radius:18px; background:linear-gradient(145deg,#15232d,#0d151b); box-shadow:0 18px 48px rgba(0,0,0,.16); }
+        .registration-rules-card h2 { margin:0; color:var(--form-ink); font:800 1.8rem/.95 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+        .registration-rules-card > p { margin:8px 0 0; color:var(--form-muted); font-size:.78rem; line-height:1.55; }
+        .registration-form-card { padding:clamp(18px,4vw,36px); }
+        .registration-form-heading { margin-bottom:22px; padding-bottom:17px; border-bottom:1px solid var(--form-line); }
+        .registration-form-heading h2 { margin:0; color:var(--form-ink); font:800 2rem/.95 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+        .registration-form-heading p { margin:8px 0 0; color:var(--form-muted); font-size:.78rem; line-height:1.5; }
+        .form-section { margin-top:24px; }
+        .form-section h3 { display:flex; align-items:center; gap:9px; margin:0 0 15px; color:var(--form-green); font:800 1.2rem/1 "Barlow Condensed",sans-serif; letter-spacing:.07em; text-transform:uppercase; }
+        .form-section h3 i { font-size:.85rem; }
+        .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+        .form-field { min-width:0; }
+        .form-field.full { grid-column:1/-1; }
+        .form-field label,.form-label { display:block; margin-bottom:7px; color:var(--form-ink); font-size:.76rem; font-weight:800; }
+        .form-field label span { color:var(--form-muted); font-weight:500; }
+        .form-field input,.form-field select,.form-field textarea { width:100%; min-height:46px; padding:12px 13px; border:1px solid var(--form-line); border-radius:9px; outline:none; color:var(--form-ink); background:#0a1218; font:500 .8rem Inter,sans-serif; }
+        .form-field select option { color:var(--form-ink); background:#0a1218; }
+        .form-field textarea { min-height:105px; resize:vertical; }
+        .form-field input:focus,.form-field select:focus,.form-field textarea:focus { border-color:var(--form-green); box-shadow:0 0 0 3px rgba(201,242,59,.1); }
+        .field-hint { display:block; margin-top:6px; color:var(--form-muted); font-size:.68rem; line-height:1.45; }
+        .required-categories { display:flex; align-items:flex-start; gap:11px; min-height:48px; padding:12px; border:1px solid rgba(201,242,59,.25); border-radius:9px; color:var(--form-green); background:rgba(201,242,59,.06); }
+        .required-categories > i { margin-top:2px; }
+        .required-categories strong,.required-categories small { display:block; }
+        .required-categories strong { color:var(--form-ink); font-size:.79rem; }
+        .required-categories small { margin-top:5px; color:var(--form-muted); font-size:.69rem; line-height:1.45; }
+        .choice-row { display:flex; flex-wrap:wrap; gap:9px; }
+        .choice { display:flex; align-items:center; gap:8px; min-height:42px; padding:9px 12px; border:1px solid var(--form-line); border-radius:9px; color:#d8e1e3; background:#0a1218; font-size:.76rem; cursor:pointer; }
+        .choice input,.check-row input { accent-color:var(--form-green); }
+        .considerations { display:grid; gap:11px; margin-top:14px; }
+        .consideration { display:grid; grid-template-columns:28px minmax(0,1fr); gap:11px; padding:14px; border:1px solid var(--form-line); border-radius:11px; background:rgba(255,255,255,.025); }
+        .consideration > i { margin-top:2px; color:var(--form-green); text-align:center; }
+        .consideration strong { display:block; margin-bottom:4px; color:var(--form-ink); font-size:.78rem; }
+        .consideration p { margin:0; color:var(--form-muted); font-size:.73rem; line-height:1.55; }
+        .fee-note { margin-top:14px; padding:15px; border:1px solid rgba(93,150,255,.24); border-radius:11px; color:#d6e4f5; background:rgba(93,150,255,.07); font-size:.76rem; line-height:1.6; }
+        .fee-note strong { color:#fff; }
+        .check-row { display:flex; align-items:flex-start; gap:10px; margin-top:17px; color:#c4d0d4; font-size:.74rem; line-height:1.5; }
+        .check-row input { margin-top:3px; }
+        .registration-submit { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; margin-top:20px; padding:12px 20px; border:0; border-radius:9px; color:#101820; background:var(--form-green); font-size:.78rem; font-weight:900; text-transform:uppercase; cursor:pointer; }
+        .registration-submit:hover { background:#ddff69; transform:translateY(-1px); }
+        .google-form-embed { display:block; width:100%; height:1928px; border:0; border-radius:10px; background:#fff; }
+        .registration-link { margin-left:8px; }
+        @media(max-width:760px) {
+            .registration-page { width:100%; padding:16px 10px 26px; }
+            .registration-back { margin:0 0 15px 3px; font-size:.68rem; }
+            .registration-intro,.registration-form-card { border-radius:15px; }
+            .registration-rules-card { margin-bottom:14px; padding:19px 14px; border-radius:15px; }
+            .registration-rules-card h2 { font-size:1.65rem; }
+            .registration-intro { margin-bottom:14px; padding:22px 18px; }
+            .registration-intro::after { right:-190px; top:-180px; opacity:.55; }
+            .registration-intro h1 { font-size:clamp(2.35rem,10vw,3.5rem); line-height:.92; }
+            .registration-intro h2 { margin-top:21px; font-size:1.3rem; }
+            .registration-intro p { margin-top:9px; font-size:.8rem; line-height:1.65; }
+            .registration-form-card { padding:20px 16px; }
+            .registration-form-heading { margin-bottom:18px; }
+            .registration-form-heading h2 { font-size:1.75rem; }
+            .registration-form-heading p { font-size:.74rem; line-height:1.55; }
+            .form-section { margin-top:22px; }
+            .form-section h3 { align-items:flex-start; font-size:1.12rem; line-height:1.1; }
+            .form-grid { grid-template-columns:1fr; gap:13px; }
+            .form-field.full { grid-column:auto; }
+            .form-field label,.form-label { font-size:.74rem; line-height:1.45; }
+            .form-field input,.form-field select,.form-field textarea { min-height:48px; padding:12px; font-size:16px; }
+            .form-field textarea { min-height:115px; }
+            .field-hint { font-size:.67rem; line-height:1.5; }
+            .choice-row { display:grid; grid-template-columns:1fr; gap:8px; }
+            .choice { min-height:46px; padding:11px 12px; font-size:.75rem; }
+            .choice input,.check-row input { width:18px; height:18px; flex:0 0 auto; }
+            .considerations { gap:9px; margin-top:11px; }
+            .consideration { grid-template-columns:22px minmax(0,1fr); gap:9px; padding:12px 10px; }
+            .consideration strong { font-size:.76rem; line-height:1.35; }
+            .consideration p { font-size:.72rem; line-height:1.58; }
+            .fee-note { padding:12px; font-size:.73rem; line-height:1.6; }
+            .check-row { gap:9px; font-size:.72rem; line-height:1.55; }
+            .registration-submit { display:flex; width:100%; min-height:50px; margin-top:16px; font-size:.8rem; }
+            .google-form-embed { height:2450px; }
+            .registration-link { margin:10px 0 0; }
+        }
+        @media(max-width:380px) {
+            .registration-page { padding-right:7px; padding-left:7px; }
+            .registration-intro { padding:19px 15px; }
+            .registration-form-card { padding:18px 12px; }
+            .registration-intro h1 { font-size:2.2rem; }
+            .registration-kicker { font-size:.61rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Liga Niños Unidos Del Sur, inicio"><img src="https://i.postimg.cc/mkqpYh73/Logo-Liga.png" alt="Escudo de la Liga"><span class="brand-copy"><strong>Liga del Sur</strong><span>Sitio oficial</span></span></a>
+            <p class="side-label">Centro de competencia</p>
+            <nav class="nav-list" aria-label="Navegación principal"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Resumen</span></a><a class="nav-link" href="noticias.html"><i class="fa-regular fa-newspaper"></i><span>Noticias</span></a><a class="nav-link active" href="campeonato.html"><i class="fa-solid fa-layer-group"></i><span>Campeonato</span></a></nav>
+        </aside>
+        <main class="main">
+            <div class="registration-page">
+                <a class="registration-back" href="campeonato.html"><i class="fa-solid fa-arrow-left"></i> Volver a temporada 2027</a>
+                <section class="registration-intro" aria-labelledby="registration-title">
+                    <p class="registration-kicker">Liga Niños Unidos Del Sur · Temporada 2027</p>
+                    <h1 id="registration-title">Bienvenido al formulario de inscripción <span>de la Liga Niños Unidos</span></h1>
+                    <h2>LIGA NIÑOS UNIDOS DEL SUR</h2>
+                    <p>La Liga Niños Unidos del Sur es una competencia regional de fútbol que cuenta con más de 25 años de trayectoria, formando parte del fútbol de nuestra región y reuniendo a clubes de distintas localidades.</p>
+                    <p>A lo largo de estos años, la Liga se convirtió en un espacio para que diferentes instituciones puedan competir, representar a sus localidades y compartir el fútbol con otros clubes de la zona.</p>
+                    <p>Actualmente, la competencia cuenta con Primera División y Reserva, y busca mantener una estructura que permita a los clubes participar de manera organizada, competitiva y accesible. La Liga está integrada por instituciones de distintas localidades de la región, generando una competencia donde cada club no solo representa a su equipo, sino también a su comunidad.</p>
+                    <h2 class="registration-section-title">¿QUÉ BUSCAMOS?</h2>
+                    <p>Nuestro objetivo es seguir creciendo y sumar nuevos clubes que quieran formar parte de este proyecto. Para la temporada 2027 buscamos ampliar la cantidad de instituciones participantes y continuar mejorando la organización, la competencia y la experiencia de todos los clubes que forman parte de la Liga. Queremos construir una Liga cada vez más grande, manteniendo la esencia que la acompañó durante todos estos años: el fútbol regional, la competencia y el encuentro entre clubes.</p>
+                </section>
+
+                <section class="registration-rules-card" aria-labelledby="registration-rules-title">
+                    <h2 id="registration-rules-title">Antes de completar la inscripción</h2>
+                    <p>Requisitos y condiciones vigentes para los clubes que quieran sumarse a la temporada 2027.</p>
+                    <div class="considerations">
+                        <article class="consideration"><i class="fa-solid fa-layer-group"></i><div><strong>Participación en ambas categorías</strong><p>Es requisito presentar equipos de Primera División y Reserva.</p></div></article>
+                        <article class="consideration"><i class="fa-solid fa-users"></i><div><strong>Lista de buena fe</strong><p>El máximo permitido es de 50 jugadores inscriptos por lista de buena fe.</p></div></article>
+                        <article class="consideration"><i class="fa-solid fa-user-check"></i><div><strong>Reglamento actual de Reserva</strong><p>La categoría es Sub-23; los arqueros son libres de edad y se permiten hasta 6 jugadores mayores de Sub-23.</p></div></article>
+                        <article class="consideration"><i class="fa-solid fa-medal"></i><div><strong>Elegibilidad para una final</strong><p>Para jugar una final, el futbolista debe haber disputado 3 o más partidos de Reserva durante el campeonato.</p></div></article>
+                        <article class="consideration"><i class="fa-solid fa-scale-balanced"></i><div><strong>Reglamento y formato</strong><p>Estas son las reglas actuales y pueden cambiar para 2027. Las condiciones definitivas se resolverán en las reuniones previas. El formato dependerá de la cantidad de equipos participantes.</p></div></article>
+                        <article class="consideration"><i class="fa-solid fa-wallet"></i><div><strong>Planificación económica</strong><p>El club debe prever viajes, árbitros, seguro médico y obligaciones con la Liga, procurando no endeudarse. Se recomienda organizar cuotas u otros aportes de los jugadores.</p></div></article>
+                    </div>
+                    <div class="fee-note"><strong>Pagos:</strong> los gastos de participación incluyen aranceles o cuotas de la competencia, honorarios arbitrales, seguro médico y traslados. Los montos y modalidades se definirán en las reuniones organizativas previas.</div>
+                </section>
+
+                <section class="registration-form-card" aria-labelledby="form-title">
+                    <header class="registration-form-heading"><h2 id="form-title">Solicitud de incorporación</h2><p>Completá y enviá el formulario de Google para que la solicitud llegue a la Liga. Los campos marcados con * son obligatorios.</p></header>
+                    <form id="league-registration-form" hidden>
+                        <div class="form-section">
+                            <h3><i class="fa-solid fa-shield-halved"></i> Datos de la institución</h3>
+                            <div class="form-grid">
+                                <div class="form-field"><label for="club-name">Nombre del club *</label><input id="club-name" name="club_name" type="text" autocomplete="organization" required maxlength="100" placeholder="Ej.: Club Atlético ..."></div>
+                                <div class="form-field"><label for="club-location">Localidad <span>(ciudad, pueblo, provincia)</span> *</label><input id="club-location" name="location" type="text" required maxlength="120" placeholder="Ej.: Río Cuarto, Córdoba"></div>
+                                <div class="form-field"><label>Categorías de participación</label><div class="required-categories"><i class="fa-solid fa-circle-check"></i><span><strong>Primera División y Reserva</strong><small>La participación en ambas categorías es un requisito para incorporarse a la Liga.</small></span></div></div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3><i class="fa-solid fa-user-tie"></i> Responsable de contacto</h3>
+                            <div class="form-grid">
+                                <div class="form-field"><label for="representative">Nombre completo del presidente o representante *</label><input id="representative" name="representative" type="text" autocomplete="name" required maxlength="120"></div>
+                                <div class="form-field"><label for="representative-role">Cargo o función *</label><select id="representative-role" name="representative_role" required><option value="" selected disabled>Seleccioná una opción</option><option>Presidente/a</option><option>Representante del club</option><option>Secretario/a</option><option>Otro</option></select></div>
+                                <div class="form-field"><label for="phone">Número de contacto / WhatsApp *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="35" placeholder="Código de área + número"></div>
+                                <div class="form-field"><label for="email">Correo electrónico de contacto *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="club@correo.com"></div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3><i class="fa-solid fa-futbol"></i> Cancha o predio</h3>
+                            <span class="form-label">¿El club cuenta con cancha o predio para disputar la competencia? *</span>
+                            <div class="choice-row" role="radiogroup" aria-label="Disponibilidad de cancha" required>
+                                <label class="choice"><input type="radio" name="ground_status" value="Sí, contamos" required> Sí, contamos</label>
+                                <label class="choice"><input type="radio" name="ground_status" value="No"> No</label>
+                                <label class="choice"><input type="radio" name="ground_status" value="En proceso"> En proceso</label>
+                            </div>
+                            <div class="form-grid" style="margin-top:14px">
+                                <div class="form-field"><label for="ground-details">Detalles de la cancha o predio <span>(opcional)</span></label><input id="ground-details" name="ground_details" type="text" maxlength="150" placeholder="Localidad, dirección o nombre del predio"></div>
+                                <div class="form-field"><span class="form-label">¿Podrían alquilar una cancha si fuera necesario?</span><div class="choice-row"><label class="choice"><input type="radio" name="can_rent_ground" value="Sí"> Sí</label><label class="choice"><input type="radio" name="can_rent_ground" value="No"> No</label><label class="choice"><input type="radio" name="can_rent_ground" value="A evaluar"> A evaluar</label></div></div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3><i class="fa-solid fa-clipboard-list"></i> Información importante antes de inscribirse</h3>
+                            <div class="considerations">
+                                <article class="consideration"><i class="fa-solid fa-users"></i><div><strong>Lista de buena fe</strong><p>El máximo permitido es de 50 jugadores inscriptos por lista de buena fe.</p></div></article>
+                                <article class="consideration"><i class="fa-solid fa-user-check"></i><div><strong>Regla actual de Reserva</strong><p>La categoría Reserva es Sub-23. Los arqueros son libres de edad y pueden competir en Reserva sin límite de edad. Actualmente se permiten hasta 6 jugadores mayores de Sub-23.</p></div></article>
+                                <article class="consideration"><i class="fa-solid fa-medal"></i><div><strong>Participación para disputar una final</strong><p>Según el reglamento actual, para jugar una final un futbolista debe haber disputado 3 o más partidos de Reserva durante el campeonato.</p></div></article>
+                                <article class="consideration"><i class="fa-solid fa-scale-balanced"></i><div><strong>Reglamento y formato de competencia</strong><p>La información anterior refleja el reglamento vigente y puede cambiar para la próxima temporada. Las condiciones definitivas se tratarán y resolverán en las reuniones previas al campeonato. El formato de disputa dependerá de la cantidad de equipos que participen.</p></div></article>
+                                <article class="consideration"><i class="fa-solid fa-wallet"></i><div><strong>Planificación económica del club</strong><p>Es importante contar con una estructura económica que permita afrontar los viajes, el pago de árbitros, el seguro médico de los jugadores y las obligaciones económicas con la Liga, evitando acumular deudas.</p></div></article>
+                            </div>
+                            <div class="fee-note"><strong>Pagos y costos:</strong> los clubes deberán prever los gastos de participación que establezca la Liga, incluidos aranceles o cuotas de la competencia, honorarios arbitrales, seguro médico y traslados. Los importes y modalidades de pago se informarán y definirán en las reuniones organizativas previas a la temporada; este formulario no fija montos. Como referencia para sostener estos compromisos, se recomienda a los clubes organizar cuotas u otros aportes de sus jugadores.</div>
+                        </div>
+                        <div class="form-section">
+                            <h3><i class="fa-regular fa-comment-dots"></i> Para conocernos mejor</h3>
+                            <div class="form-grid">
+                                <div class="form-field"><label for="club-history">Contanos brevemente sobre el club <span>(opcional)</span></label><textarea id="club-history" name="club_history" maxlength="1200" placeholder="Historia, actividad deportiva, comunidad que representa..."></textarea></div>
+                                <div class="form-field"><label for="additional-notes">Consultas o información adicional <span>(opcional)</span></label><textarea id="additional-notes" name="additional_notes" maxlength="1200" placeholder="Dejanos cualquier consulta o dato que consideres importante."></textarea></div>
+                            </div>
+                        </div>
+                        <label class="check-row"><input type="checkbox" name="acknowledgement" required><span>Confirmo que la información proporcionada es correcta y entiendo que esta solicitud expresa interés en participar; la inscripción quedará sujeta a la evaluación y confirmación de la Liga y a las decisiones de las reuniones previas. *</span></label>
+                        <button class="registration-submit" type="submit">Enviar solicitud <i class="fa-solid fa-paper-plane"></i></button>
+                        <div class="registration-status" id="registration-status" role="status" aria-live="polite"></div>
+                    </form>
+                    <iframe class="google-form-embed" src="https://docs.google.com/forms/d/e/1FAIpQLSdy9RhkUuhvUvVXWdjnVgAAoozfE8zgmCKEYleNAE2qA8L9Hw/viewform?embedded=true" title="Formulario de inscripción a la Liga Niños Unidos del Sur, temporada 2027" loading="lazy">Cargando formulario de inscripción…</iframe>
+                </section>
+                <footer class="footer">Liga Niños Unidos Del Sur · Inscripción de clubes · Temporada 2027</footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

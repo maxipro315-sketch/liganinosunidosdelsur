@@ -1137,7 +1137,10 @@
         }
 
         const standingsWheel = { primera: 'vuelta', reserva: 'vuelta' };
-        const finalistOverrides = { primera: { ida: 'Confraternidad' } };
+        const finalistOverrides = {
+            primera: { ida: 'Confraternidad', vuelta: 'Carlos A. Mayol' },
+            reserva: { vuelta: 'Muni San Basilio' }
+        };
 
         function calculateWheelStandings(categoria, wheel) {
             const source = categoria === 'primera' ? datosPrimera : datosReserva;
@@ -1189,8 +1192,9 @@
             const slot = (label, wheel, result) => {
                 const teamName = finalistName(wheel, result);
                 const status = result.complete ? 'Clasificado a la final' : result.hasPlayed ? `Líder de la segunda parte: ${teamName}` : 'Segunda parte aún no disputada';
-                const displayName = result.complete ? teamName : 'Pendiente';
-                return `<div class="finalist-slot ${result.complete ? 'is-qualified' : ''}"><span>${label}</span><strong>${displayName}</strong><small>${status}</small></div>`;
+                const displayName = result.complete || finalistOverrides[categoria]?.[wheel] ? teamName : 'Pendiente';
+                const detail = wheel === 'vuelta' && finalistOverrides[categoria]?.[wheel] ? '' : `<small>${status}</small>`;
+                return `<div class="finalist-slot ${result.complete ? 'is-qualified' : ''}"><span>${label}</span><strong>${displayName}</strong>${detail}</div>`;
             };
             const finalNote = ida.complete && vuelta.complete
                 ? `<div class="final-match-note"><i class="fa-solid fa-trophy"></i> FINAL: ${finalistName('ida', ida)} vs ${finalistName('vuelta', vuelta)}</div>`
